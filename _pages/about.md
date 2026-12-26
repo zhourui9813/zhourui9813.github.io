@@ -26,14 +26,14 @@ My research focuses on embodied intelligence and robot learning, with an emphasi
 Feel free to reach out if you'd like to discuss research or explore potential collaboration!
 
 <span class='anchor' id='news'></span>
-# <i class="fas fa-fire"></i> News
+## <i class="fas fa-fire"></i> News
 - *2026.09*: &nbsp;🎉🎉 <a href="https://dexroam.github.io/" class="link-accent">DexRoam</a> is accepted by CoRL 2026!
 - *2026.07*: &nbsp;🎉🎉 <a href="https://twinrl.github.io/" class="link-accent">TwinRL</a> is accepted by ACM MM 2026!
 - *2026.06*: &nbsp;🎉🎉 <a href="https://stag-vio.github.io/" class="link-accent">STAG-VIO</a> is accepted by IROS 2026!
 - *2026.02*: &nbsp;🎉🎉 <a href="https://motiontrans.github.io/" class="link-accent">MotionTrans</a> is accepted by ICRA 2026!
 
 <span class='anchor' id='experience'></span>
-# <i class="fas fa-graduation-cap"></i> Experience
+## <i class="fas fa-graduation-cap"></i> Experience
 
 <div class="horizontal-timeline-wrap">
   <div class="horizontal-timeline">
@@ -149,7 +149,7 @@ Feel free to reach out if you'd like to discuss research or explore potential co
 - *2024.08*: &nbsp;I have joined <span class="primary-gradient-text">Microsoft</span> as a Research Intern under the guidance of Principal Researcher Justin Ding, where I focus on evaluating and enhancing LLM outputs. -->
 
 <span class='anchor' id='publications'></span>
-# <i class="fas fa-file-alt"></i> Publications 
+## <i class="fas fa-file-alt"></i> Publications
 
 <div class='paper-box floating-card'>
   <div class='paper-box-image'>
@@ -250,7 +250,7 @@ Feel free to reach out if you'd like to discuss research or explore potential co
 
 
 <span class='anchor' id='projects'></span>
-# <i class="fas fa-diagram-project"></i> Projects
+## <i class="fas fa-diagram-project"></i> Projects
 
 <div class='paper-box floating-card'>
   <div class='paper-box-image'>
@@ -270,7 +270,7 @@ Feel free to reach out if you'd like to discuss research or explore potential co
 
 
 <span class='anchor' id='honors'></span>
-# <i class="fas fa-trophy"></i> Honors & Awards
+## <i class="fas fa-trophy"></i> Honors & Awards
 - *2026-06*: Outstanding Undergraduate Thesis, Wuhan University
 - *2026-06*: Outstanding Undergraduate Graduate, Class of 2026
 - *2025-08*: 2nd Prize, National Level, National Undergraduate Electronics Design Contest
