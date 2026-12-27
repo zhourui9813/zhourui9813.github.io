@@ -1,0 +1,30 @@
+# Newest first. Keep awards from the same month in display order.
+- date: "2026-06"
+  award: Outstanding Undergraduate Thesis
+  detail: Wuhan University
+- date: "2026-06"
+  award: Outstanding Undergraduate Graduate
+  detail: Class of 2026
+
+- date: "2025-08"
+  award: 2nd Prize
+  detail: National Level, National Undergraduate Electronics Design Contest
+
+- date: "2024-12"
+  award: National Scholarship
+- date: "2024-10"
+  award: Wuhan University Excellent Student Class A Scholarship
+- date: "2024-07"
+  award: 2nd Prize
+  detail: China Integrated Circuit Innovation and Entrepreneurship Competition
+
+- date: "2023-12"
+  award: 1st Prize
+  detail: Mathematics competition of Chinese
+- date: "2023-11"
+  award: Wuhan University Excellent Student Class A Scholarship
+- date: "2023-10"
+  award: Wuhan University Huang Zhangren Special Scholarship
+- date: "2023-08"
+  award: 1st Prize
+  detail: Provincial Level, National Undergraduate Electronics Design Contest

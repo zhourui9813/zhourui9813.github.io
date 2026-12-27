@@ -61,14 +61,16 @@
     }
   }
   h1,
-  > h2 {
+  > h2,
+  .honors-list > h2 {
     margin-top: 1em;
     padding-bottom: 0.5em;
     border-bottom: 1px solid $border-color;
   }
 
   // Homepage section headings keep their original size, spacing and hover color.
-  > h2 {
+  > h2,
+  .honors-list > h2 {
     font-size: $type-size-3;
     margin-bottom: 1em;
     color: $primary-color;
@@ -78,7 +80,6 @@
     font-size: 1em;
   }
 
-  // Long award names can exceed the whole line with enlarged text.
   > ul { overflow-wrap: anywhere; }
 
   /* paragraph indents */
@@ -244,6 +245,71 @@
   // Keep the conference and year together when the longest entry needs two lines.
   @container (width < 23em) {
     strong { display: block; }
+  }
+}
+
+.page__content .honors-list {
+  container-type: inline-size;
+  scroll-margin-top: var(--masthead-height, #{$masthead-height});
+  padding-top: 6 * $space-unit;
+  color: $darker-gray;
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin-top: 0;
+    scroll-margin-top: inherit;
+  }
+
+  .honors-year {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 2 * $space-unit 6 * $space-unit;
+  }
+
+  .honors-year + .honors-year {
+    margin-top: 4 * $space-unit;
+    padding-top: 4 * $space-unit;
+    border-top: 1px solid $border-color;
+  }
+
+  h3 {
+    margin: 0;
+    color: $primary-color;
+    font-size: $type-size-4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ol {
+    display: grid;
+    gap: 2 * $space-unit;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 4ch minmax(0, 1fr);
+    align-items: baseline;
+    gap: $space-unit 4 * $space-unit;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  time { color: $profile-muted; }
+  strong { color: $primary-color; }
+  li > span { text-wrap: pretty; }
+
+  // Move the year above the list before it crowds the award names.
+  @container (width < #{$honors-year-inline}) {
+    .honors-year { grid-template-columns: minmax(0, 1fr); }
+    li { column-gap: 3 * $space-unit; }
+    li > span { text-wrap: balance; }
+  }
+
+  @container (width < #{$honors-month-inline}) {
+    li { grid-template-columns: minmax(0, 1fr); }
   }
 }
 

@@ -175,6 +175,7 @@
    $space-unit                 : 4px;
    $touch-target               : 48px;
    $masthead-height            : 64px;
+   $nav-inline                 : 36em;
    $profile-muted              : #50647b;
    $profile-name-mobile        : 24px;
    $profile-name-desktop       : 26px;
@@ -193,6 +194,8 @@
    $experience-detail          : (13em / 15);
    $experience-date            : (12em / 15);
    $experience-link            : mix($primary-dark, $accent-darker, 10%);
+   $honors-year-inline         : 32em;
+   $honors-month-inline        : 16em;
    $publication-media          : 30%;
    $publication-title          : $type-size-4;
    $publication-title-small    : (17rem / 15);

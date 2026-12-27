@@ -120,7 +120,7 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
   </div>
   <div class='paper-box-text'>
     <h3>TwinRL: Digital <span>Twin-Driven</span> Reinforcement Learning for <span>Real-World</span> Robotic Manipulation</h3>
-    {% include publication-authors.html names="Qinwen Xu*, Jiaming Liu*, Rui Zhou*, Shaojun Shi*, Nuowei Han*, Zhuoyang Liu, Chenyang Gu, Yang Yue, Gao Huang, Wenzhao Zheng, Sirui Han, Peng Jia, Shanghang Zhang†" %}
+    {% include publication-authors.html names="Qinwen Xu*, Jiaming Liu*, Rui Zhou*, Shaojun Shi*, Nuowei Han*, Zhuoyang Liu, Chenyang Gu, Shuo Gu, Yang Yue, Gao Huang, Wenzhao Zheng, Sirui Han, Peng Jia, Shanghang Zhang†" %}
     <div class="venue">ACM Multimedia 2026</div>
     <div class="links">
       <a href="https://arxiv.org/abs/2602.09023" class="btn-accent link-arxiv"><i class="ai ai-arxiv arxiv-ai-icon"></i> ArXiv</a>
@@ -178,15 +178,20 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
 
 
 
-<span class='anchor' id='honors'></span>
-## <i class="fas fa-trophy"></i> Honors & Awards
-- *2026-06*: Outstanding Undergraduate Thesis, Wuhan University
-- *2026-06*: Outstanding Undergraduate Graduate, Class of 2026
-- *2025-08*: 2nd Prize, National Level, National Undergraduate Electronics Design Contest
-- *2024-12*: National Scholarship
-- *2024-11*: Wuhan University Excellent Student Class A Scholarship
-- *2024-07*: 2nd Prize, China Integrated Circuit Innovation and Entrepreneurship Competition
-- *2023-12*: 1st Prize, Mathematics competition of Chinese
-- *2023-11*: Wuhan University Huang Zhangren Special Scholarship
-- *2023-11*: Wuhan University Excellent Student Class A Scholarship
-- *2023-08*: 1st Prize, Provincial Level, National Undergraduate Electronics Design Contest
+<section id="honors" class="honors-list" aria-labelledby="-honors--awards">
+  <h2 id="-honors--awards"><i class="fas fa-trophy" aria-hidden="true"></i> Honors &amp; Awards</h2>
+  {% assign years = site.data.honors | group_by_exp: "item", "item.date | slice: 0, 4" %}
+  {% for year in years %}
+  <div class="honors-year">
+    <h3>{{ year.name }}</h3>
+    <ol role="list">
+      {% for item in year.items %}
+      <li>
+        <time datetime="{{ item.date }}">{{ item.date | append: '-01' | date: '%b' }}</time>
+        <span><strong>{{ item.award | escape }}</strong>{% if item.detail %}, {{ item.detail | escape }}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endfor %}
+</section>

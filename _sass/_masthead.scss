@@ -3,6 +3,8 @@
    ========================================================================== */
 
 .masthead {
+  container-name: masthead;
+  container-type: inline-size;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -79,8 +81,8 @@
   }
 }
 
-// Only collapse the links once the menu button is functional.
-@include breakpoint(max-width ($medium - 1px)) {
+// Leave room for the last link when readers enlarge the text.
+@container masthead (width < #{$medium}) or (width < #{$nav-inline}) {
   .masthead .has-menu {
     .menu-toggle { display: flex; }
     [aria-expanded="false"] + #site-links { display: none; }
@@ -108,7 +110,7 @@
   }
 }
 
-@include breakpoint($medium) {
+@container masthead (min-width: #{$medium}) and (min-width: #{$nav-inline}) {
   #site-links {
     flex-direction: row;
     gap: 8 * $space-unit;
