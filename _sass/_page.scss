@@ -162,6 +162,88 @@
   }
 }
 
+.page__content .news-list {
+  $dot-size: 2 * $space-unit;
+  $line-height: 1.6;
+  --news-gap: #{3 * $space-unit};
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: $darker-gray;
+  line-height: $line-height;
+
+  @include breakpoint($small) {
+    --news-gap: #{4 * $space-unit};
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--news-gap);
+    margin: 0;
+  }
+
+  time {
+    color: $profile-muted;
+    font-variant-numeric: tabular-nums;
+  }
+
+  li > span {
+    position: relative;
+    padding-left: var(--news-gap);
+    overflow-wrap: break-word;
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      top: $line-height * 0.5em;
+      left: 0;
+    }
+
+    &::before {
+      height: 100%;
+      border-left: 1px solid $border-color;
+    }
+
+    &::after {
+      width: $dot-size;
+      height: $dot-size;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: mix($primary-lighter, $background-color, 50%);
+    }
+  }
+
+  li:first-child > span::after {
+    background: $primary-light;
+    box-shadow: 0 0 0 $space-unit rgba($primary-light, 0.1);
+  }
+
+  li:not(:last-child) > span { padding-bottom: 3 * $space-unit; }
+  li:last-child > span::before { display: none; }
+
+  a {
+    color: $primary-light;
+    font-weight: 600;
+    text-underline-offset: 0.16em;
+
+    &::after { display: none; }
+    &:hover, &:focus-visible { color: $primary-color; }
+  }
+
+  strong {
+    display: inline-block;
+    max-width: 100%;
+    color: $primary-color;
+  }
+
+  // Keep the conference and year together when the longest entry needs two lines.
+  @container (width < 23em) {
+    strong { display: block; }
+  }
+}
+
 .page__hero {
   position: relative;
   margin-bottom: 2em;

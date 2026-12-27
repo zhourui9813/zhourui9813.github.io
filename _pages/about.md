@@ -30,10 +30,25 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
 
 <span class='anchor' id='news'></span>
 ## <i class="fas fa-fire"></i> News
-- *2026.09*: &nbsp;🎉🎉 <a href="https://dexroam.github.io/" class="link-accent">DexRoam</a> is accepted by CoRL 2026!
-- *2026.07*: &nbsp;🎉🎉 <a href="https://twinrl.github.io/" class="link-accent">TwinRL</a> is accepted by ACM MM 2026!
-- *2026.06*: &nbsp;🎉🎉 <a href="https://stag-vio.github.io/" class="link-accent">STAG-VIO</a> is accepted by IROS 2026!
-- *2026.02*: &nbsp;🎉🎉 <a href="https://motiontrans.github.io/" class="link-accent">MotionTrans</a> is accepted by ICRA 2026!
+
+<ol class="news-list" role="list">
+  <li>
+    <time datetime="2026-09">2026.09</time>
+    <span><a href="https://dexroam.github.io/">DexRoam</a> is accepted by <strong>CoRL 2026!</strong></span>
+  </li>
+  <li>
+    <time datetime="2026-07">2026.07</time>
+    <span><a href="https://twinrl.github.io/">TwinRL</a> is accepted by <strong>ACM MM 2026!</strong></span>
+  </li>
+  <li>
+    <time datetime="2026-06">2026.06</time>
+    <span><a href="https://stag-vio.github.io/">STAG-VIO</a> is accepted by <strong>IROS 2026!</strong></span>
+  </li>
+  <li>
+    <time datetime="2026-02">2026.02</time>
+    <span><a href="https://motiontrans.github.io/">MotionTrans</a> is accepted by <strong>ICRA 2026!</strong></span>
+  </li>
+</ol>
 
 <span class='anchor' id='experience'></span>
 ## <i class="fas fa-graduation-cap"></i> Experience
