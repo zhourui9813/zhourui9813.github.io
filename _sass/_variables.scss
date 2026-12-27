@@ -172,5 +172,15 @@
    $box-shadow-accent          : 0 4px 15px rgba(254, 102, 123, 0.15);
    $navicon-width              : 28px;
    $navicon-height             : 4px;
+   $space-unit                 : 4px;
+   $touch-target               : 48px;
+   $masthead-height            : 64px;
+   $profile-muted              : #50647b;
+   $profile-name-mobile        : 24px;
+   $profile-name-desktop       : 26px;
+   $profile-icon-size          : 16px;
+   $profile-link-height        : 32px;
+   $profile-sticky-height      : 704px;
+   $profile-sticky-touch-height: $profile-sticky-height + 7 * ($touch-target - $profile-link-height);
    $global-transition          : all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
    

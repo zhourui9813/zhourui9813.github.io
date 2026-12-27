@@ -126,6 +126,42 @@
   }
 }
 
+.page__content .about-intro {
+  color: $darker-gray;
+
+  strong { color: $primary-color; }
+
+  a {
+    display: inline-block;
+    max-width: 100%;
+    color: $primary-light;
+    text-underline-offset: 0.16em;
+
+    &::after { display: none; }
+    &:hover, &:focus-visible { color: $primary-color; }
+  }
+
+  .research-focus {
+    margin-top: 4 * $space-unit;
+    padding: 4 * $space-unit;
+    border: 1px solid $border-color;
+    border-radius: $border-radius-large;
+    background-color: mix($primary-lighter, $background-color, 5%);
+    line-height: 1.6;
+    text-wrap: pretty;
+
+    @include breakpoint($small) {
+      $art-width: 18 * $space-unit;
+      text-wrap: balance;
+      padding-right: $art-width + 8 * $space-unit;
+      background-image: url("../../images/research-arm.svg");
+      background-repeat: no-repeat;
+      background-position: right (4 * $space-unit) center;
+      background-size: $art-width auto;
+    }
+  }
+}
+
 .page__hero {
   position: relative;
   margin-bottom: 2em;

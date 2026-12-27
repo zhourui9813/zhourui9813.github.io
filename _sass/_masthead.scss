@@ -5,100 +5,123 @@
 .masthead {
   position: sticky;
   top: 0;
-  background-color: white;
-  border-bottom: 1px solid $border-color;
-  -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
-  -webkit-animation-delay: 0.15s;
-          animation-delay: 0.15s;
   z-index: 20;
+  background: $background-color;
+  border-bottom: 1px solid $border-color;
 
   &__inner-wrap {
-    @include container;
-    @include clearfix;
-    padding: .5em;
-    font-family: $sans-serif-narrow;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: $masthead-height;
+    max-width: $large;
+    margin: 0 auto;
+    padding: 0 1rem;
+    font-family: $sans-serif;
 
     @include breakpoint($x-large) {
       max-width: $x-large;
     }
-
-    nav {
-      z-index: 10;
-    }
-
-    a {
-      text-decoration: none;
-    }
   }
-}
 
-.masthead__menu {
-
-  ul {
-    margin: 0;
-    padding: 0;
-    clear: both;
-    list-style-type: none;
-  }
-}
-
-.masthead__menu-home-item {
-  @include breakpoint($medium) {
-    display: block !important;
-  }
-  display: none !important;
-}
-
-.masthead__menu-item {
-  display: block;
-  list-style-type: none;
-  white-space: nowrap;
-
-  &--lg {
-    padding-right: 2em;
-    font-weight: 700;
-  }
-}
-
-.greedy-nav {
-  a {
-    display: block;
-    margin: 0 1rem;
-    padding: 0.5rem 0;
+  a, .menu-toggle {
+    display: flex;
+    align-items: center;
+    min-height: $touch-target;
     color: $masthead-link-color;
     text-decoration: none;
-
-    &:after {
-      display: none;
-    }
-
-    &:hover {
-      color: $masthead-link-color-hover;
-    }
   }
 
-  .visible-links {
-    a {
-      position: relative;
+  a:focus-visible, .menu-toggle:focus-visible {
+    outline: 2px solid $primary-lighter;
+    border-radius: $border-radius-small;
+  }
 
-      &:before {
+  .site-name {
+    font-size: $type-size-4;
+    font-weight: 700;
+  }
+
+  .menu-toggle {
+    display: none;
+    width: $touch-target;
+    justify-content: center;
+    margin-right: -3 * $space-unit;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    outline-offset: -$space-unit;
+
+    &[aria-expanded="false"] path:last-child,
+    &[aria-expanded="true"] path:first-child {
+      display: none;
+    }
+  }
+}
+
+#site-links {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-bottom: 2 * $space-unit;
+
+  a {
+    color: $profile-muted;
+
+    &:hover, &[aria-current] {
+      color: $primary-color;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.5em;
+    }
+  }
+}
+
+// Only collapse the links once the menu button is functional.
+@include breakpoint(max-width ($medium - 1px)) {
+  .masthead .has-menu {
+    .menu-toggle { display: flex; }
+    [aria-expanded="false"] + #site-links { display: none; }
+
+    #site-links {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      max-height: calc(100vh - #{$masthead-height});
+      max-height: calc(100dvh - #{$masthead-height});
+      overflow-y: auto;
+      padding-inline: 1rem;
+      background: $background-color;
+      border-bottom: 1px solid $border-color;
+      box-shadow: $box-shadow;
+
+      &::before {
         content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        height: 2px;
-        background: $success-color;
-        width: 100%;
-        transition: $global-transition;
-        transform: scaleX(0);
-      }
-
-      &:hover:before {
-        transform: scaleX(1);
+        position: fixed;
+        inset: $masthead-height 0 0;
+        z-index: -1;
+        background: rgba($primary-darker, 0.18);
       }
     }
   }
 }
 
+@include breakpoint($medium) {
+  #site-links {
+    flex-direction: row;
+    gap: 8 * $space-unit;
+    width: auto;
+    padding-bottom: 0;
+  }
+}
 
+.page__content .anchor {
+  scroll-margin-top: $masthead-height;
+}
+
+// Include the portrait and contact row above the intro on narrow screens.
+.page__content #about-me {
+  scroll-margin-top: $masthead-height + 3 * $touch-target;
+}
