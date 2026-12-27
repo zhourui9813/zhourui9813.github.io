@@ -1,0 +1,44 @@
+# Start and end months are inclusive. Omit end for an ongoing role.
+- start: "2022-09"
+  end: "2026-06"
+  institution: Electronic Information School, Wuhan University
+  logo: WHU_LOGO.png
+  alt: Wuhan University logo
+  description: >-
+    B.Eng. · GPA 3.95/4.00 · Top 1.5%
+
+- start: "2024-12"
+  end: "2025-08"
+  institution: IIIS, Tsinghua University
+  full_name: Institute for Interdisciplinary Information Sciences, Tsinghua University
+  logo: THU_LOGO.png
+  alt: Tsinghua University logo
+  description: >-
+    Research Intern, supervised by [Prof. Yang Gao](https://people.iiis.tsinghua.edu.cn/~gaoyang/yang-gao.weebly.com/index.html)
+
+- start: "2025-08"
+  end: "2026-03"
+  institution: HMI Lab, Peking University
+  full_name: HMI Lab, School of Computer Science, Peking University
+  url: https://pku-hmi-lab.github.io/HMI-Web/
+  logo: PKU_LOGO.png
+  alt: Peking University logo
+  description: >-
+    Research Intern, supervised by [Prof. Shanghang Zhang](https://cs.pku.edu.cn/info/1089/1747.html)
+
+- start: "2025-09"
+  end: "2026-09"
+  institution: Beijing Academy of Artificial Intelligence
+  compact_date: true
+  url: https://www.baai.ac.cn/
+  logo: BAAI_LOGO_black.png
+  alt: BAAI logo
+  description: Research Intern
+
+- start: "2026-09"
+  institution: The Hong Kong University of Science and Technology
+  compact_date: true
+  logo: HKUST_LOGO.png
+  alt: HKUST logo
+  description: >-
+    Ph.D. Student advised by [Prof. Sirui Han](https://siruihan2024.github.io/) and [Prof. Yike Guo](https://hkustprovost.hkust.edu.hk/)

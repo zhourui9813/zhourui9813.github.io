@@ -1,0 +1,21 @@
+<section id="experience" class="experience" aria-labelledby="-experience">
+  <h2 id="-experience"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Experience</h2>
+  <ol class="experience-list" role="list">
+    {% assign experiences = site.data.experience | sort: "start" | reverse %}
+    {% for item in experiences %}
+    <li{% unless item.end %} aria-current="date"{% endunless %}>
+      <img src="{{ item.logo | prepend: '/images/logo/' | relative_url }}" alt="{{ item.alt | escape }}">
+      <div{% if item.compact_date %} class="experience-compact"{% endif %}>
+        <h3 title="{{ item.full_name | default: item.institution | escape }}">
+          {% if item.url %}<a href="{{ item.url | escape }}">{{ item.institution | escape }}</a>{% else %}{{ item.institution | escape }}{% endif %}
+        </h3>
+        <div class="experience-date">
+          <time datetime="{{ item.start }}">{{ item.start | append: '-01' | date: '%b %Y' }}</time> –
+          {% if item.end %}<time datetime="{{ item.end }}">{{ item.end | append: '-01' | date: '%b %Y' }}</time>{% else %}Present{% endif %}
+        </div>
+        {{ item.description | markdownify }}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

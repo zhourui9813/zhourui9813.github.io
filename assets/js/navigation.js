@@ -30,6 +30,13 @@
   })).filter(({ anchor }) => anchor);
   if (!sections.length) return;
 
+  // The sticky navigation can wrap when readers enlarge text.
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--masthead-height', nav.offsetHeight + 'px');
+    }).observe(nav);
+  }
+
   let current;
   function updateSection() {
     const top = nav.offsetHeight + 1;

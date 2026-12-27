@@ -182,5 +182,16 @@
    $profile-link-height        : 32px;
    $profile-sticky-height      : 704px;
    $profile-sticky-touch-height: $profile-sticky-height + 7 * ($touch-target - $profile-link-height);
+   $experience-logo            : 9 * $space-unit;
+   $experience-column          : 19em;
+   $experience-column-gap      : 5 * $space-unit;
+   $experience-stack           : 17em;
+   $experience-wide            : 27em;
+   $experience-inline          : 21em;
+   $experience-title-measure   : 17em;
+   $experience-heading         : (14em / 15);
+   $experience-detail          : (13em / 15);
+   $experience-date            : (12em / 15);
+   $experience-link            : mix($primary-dark, $accent-darker, 10%);
    $global-transition          : all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
    
