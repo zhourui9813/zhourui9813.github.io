@@ -17,6 +17,21 @@
 @import "mixins";
 @import "vendor/susy/susy";
 
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 400 750;
+  font-display: swap;
+}
+
+// Only the characters in the masthead wordmark use this face.
+@font-face {
+  font-family: "Kalam";
+  src: url("../fonts/kalam-name.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 @import "reset";
 @import "base";
 
@@ -41,82 +56,6 @@
 @import "vendor/font-awesome/fontawesome";
 @import "vendor/font-awesome/solid";
 @import "vendor/font-awesome/brands";
+@import "site-icons";
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
-
-.paper-box {
-    display: flex;
-    justify-content: left;
-    align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
-    border-bottom: none;
-    padding: 0;
-    margin: 0;
-
-    .paper-box-image{
-        justify-content: center;
-        display: flex;
-        width: 100%;
-        order: 2;
-        img {
-            max-width: 400px;
-            box-shadow: 0 2px 8px rgba(1, 47, 99, 0.1);
-            object-fit: cover;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
-        
-        img:hover {
-            transform: none;
-            box-shadow: 0 4px 12px rgba(1, 47, 99, 0.12);
-        }
-    }
-    
-    .paper-box-text{
-        max-width: 100%;
-        order: 1;
-    }
-    
-    @include breakpoint($medium) {
-        .paper-box-image{
-            justify-content: left;
-            min-width: 200px;
-            max-width: 40%;
-            order: 1;
-        }
-        
-        .paper-box-text{
-            justify-content: left;
-            padding-left: 2em;
-            max-width: 60%;
-            order: 2;
-        }
-    }
-}
-
-$scroll_offset : 2em;
-.page__content h1:before,
-.page__content > h2:before,
-.anchor:before {
-    content: ''; 
-    display: block; 
-    position: relative; 
-    width: 0; 
-    height: $scroll_offset; 
-    margin-top: -$scroll_offset;
-}
-
-.badge {
-    padding-left: 0.8rem;
-    padding-right: 0.8rem;
-    position: absolute;
-    margin-top: .5em;
-    margin-left: -.5em;
-    color: white;
-    background: linear-gradient(135deg, #FE667B 0%, #ff8599 100%);
-    font-size: .8em;
-    border-radius: 15px;
-    font-weight: 600;
-    box-shadow: 0 2px 8px rgba(254, 102, 123, 0.2);
-}

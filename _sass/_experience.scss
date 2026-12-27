@@ -1,79 +1,51 @@
-/* Experience */
-.experience {
-  container-type: inline-size;
-  padding-top: 6 * $space-unit;
-  margin-bottom: 4 * $space-unit;
-
-  scroll-margin-top: var(--masthead-height, #{$masthead-height});
-
-  h2 {
-    display: flex;
-    align-items: center;
-    gap: 2 * $space-unit;
-    font-size: $type-size-3;
-    margin: 0 0 3 * $space-unit;
-    overflow-wrap: anywhere;
-
-    &::after {
-      content: "";
-      flex: 1;
-      margin-left: 2 * $space-unit;
-      border-top: 1px solid $border-color;
-    }
-  }
-}
+.page__content > .experience > h2 { margin-bottom: 2 * $space-unit; }
 
 .experience-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 1fr;
-  gap: $space-unit $experience-column-gap;
+  column-gap: $experience-column-gap;
   list-style: none;
   padding: 0;
   margin: 0;
 
   li {
-    container-type: inline-size;
-    min-width: 0;
     display: grid;
     grid-template-columns: $experience-logo minmax(0, 1fr);
     gap: 3 * $space-unit;
     align-items: start;
-    padding: 2 * $space-unit 0;
+    padding: $section-heading-gap 0;
     margin: 0;
-    border-bottom: 1px solid rgba($border-color, 0.75);
-    border-radius: $border-radius;
     overflow-wrap: anywhere;
+    border-bottom: 1px solid $rule;
 
-    &:hover, &:focus-within {
-      background-color: mix($primary-lighter, $background-color, 4%);
-    }
+    &:last-child:nth-child(odd) { border-bottom-color: transparent; }
   }
 
   img {
     align-self: center;
     width: $experience-logo;
     height: $experience-logo;
-    padding: $space-unit;
     object-fit: contain;
-    border: 1px solid $border-color;
-    border-radius: $border-radius;
-    background: $background-color;
+
+    // Correct for the silhouette without changing the shared text inset.
+    &.logo-narrow { transform: scale($experience-logo-narrow); }
+    &.logo-dense { transform: scale($experience-logo-dense); }
   }
 
   h3 {
     margin: 0;
     font-size: $experience-heading;
-    font-weight: 600;
-    line-height: 1.3;
-    color: $primary-dark;
-    text-wrap: balance;
+    font-weight: 650;
+    line-height: 1.35;
+    color: $ink;
+    text-wrap: pretty;
   }
 
   .experience-date {
     color: $profile-muted;
     font-size: $experience-date;
-    line-height: 1.75;
+    line-height: 1.7;
     font-variant-numeric: tabular-nums;
   }
 
@@ -81,80 +53,43 @@
 
   p {
     margin: 0;
-    color: $darker-gray;
     font-size: $experience-detail;
-    line-height: 1.4;
-    text-wrap: balance;
+    line-height: 1.45;
+    text-wrap: pretty;
   }
 
   a {
-    scroll-margin-top: calc(var(--masthead-height, #{$masthead-height}) + #{$space-unit});
     text-underline-offset: 0.16em;
-    &::after { display: none; }
     &:hover, &:focus-visible {
       color: $primary-color;
       text-decoration-color: currentColor;
-    }
-    &:focus-visible {
-      outline: 2px solid $primary-lighter;
-      outline-offset: $space-unit;
     }
   }
 
   h3 a {
     color: inherit;
-    font-weight: inherit;
     text-decoration: none;
     &:hover, &:focus-visible { text-decoration: underline; }
   }
 
   p a {
-    white-space: nowrap;
+    display: inline-block;
+    max-width: 100%;
     color: $experience-link;
-    text-decoration-color: rgba($experience-link, 0.25);
+    text-decoration-color: rgba($experience-link, 0.35);
   }
 }
 
 @container (width < calc(#{2 * $experience-column} + #{$experience-column-gap})) {
-  .experience-list { grid-template-columns: minmax(0, 1fr); }
-}
-
-// Balance long institution names and keep the internship details aligned.
-@container (width < #{$experience-wide}) {
-  .experience-list h3 { max-inline-size: $experience-title-measure; }
-  .experience-list div:not(.experience-compact) {
-    h3, p { text-wrap: pretty; }
-    p { max-inline-size: $experience-column; }
-  }
-}
-
-// Keep the date with the short role while both fit on a single line.
-@container (#{$experience-inline} <= width < #{$experience-wide}) {
-  .experience-compact {
-    .experience-date, p { display: inline; }
-    p::before {
-      content: "·";
-      margin-right: $space-unit;
-      color: $profile-muted;
-    }
-  }
-}
-
-// At large text sizes, allow names to wrap and use the full line.
-@container (max-width: #{$experience-stack}) {
-  .experience h2 {
-    i, &::after { display: none; }
-  }
-
   .experience-list {
+    grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: auto;
+  }
+}
 
-    li {
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-      gap: 2 * $space-unit;
-    }
-    p a { white-space: normal; }
-    p { text-wrap: pretty; }
+@container (max-width: #{$experience-stack}) {
+  .experience-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2 * $space-unit;
   }
 }

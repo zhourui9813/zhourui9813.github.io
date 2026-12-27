@@ -7,7 +7,6 @@
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   const close = () => toggle.setAttribute('aria-expanded', 'false');
 
-  nav.classList.add('has-menu');
   toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', !isOpen()));
   nav.addEventListener('keydown', event => {
     if (event.key === 'Escape' && isOpen()) {
@@ -25,21 +24,28 @@
     if (!toggle.offsetWidth) close();
   });
 
+  // CSS uses the measured masthead for anchors and the sticky profile.
+  const header = nav.closest('.masthead');
+  function syncLayout() {
+    const height = header.offsetHeight;
+    document.documentElement.style.setProperty('--masthead-height', height + 'px');
+  }
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(syncLayout).observe(header);
+  }
+  window.addEventListener('resize', syncLayout);
+  syncLayout();
+
   const sections = links.map(link => ({
     link, anchor: document.getElementById(link.hash.slice(1))
   })).filter(({ anchor }) => anchor);
   if (!sections.length) return;
 
-  // The sticky navigation can wrap when readers enlarge text.
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(() => {
-      document.documentElement.style.setProperty('--masthead-height', nav.offsetHeight + 'px');
-    }).observe(nav);
-  }
-
   let current;
   function updateSection() {
-    const top = nav.offsetHeight + 1;
+    // Include the masthead rule and allow for fractional scroll rounding.
+    const top = header.getBoundingClientRect().bottom + 1;
     let active = sections[0];
     for (const section of sections) {
       if (section.anchor.getBoundingClientRect().top <= top) active = section;
@@ -47,7 +53,7 @@
     // The last few headings can share a scroll position on tall screens.
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
       active = sections.find(({ link, anchor }) =>
-        link.hash === location.hash && anchor.getBoundingClientRect().top >= top - 1
+        link.hash === location.hash && anchor.getBoundingClientRect().top >= top - 3
       ) || sections[sections.length - 1];
     }
     if (active.link === current) return;

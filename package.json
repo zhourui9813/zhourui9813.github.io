@@ -1,0 +1,14 @@
+{
+  "name": "zhourui9813.github.io",
+  "private": true,
+  "scripts": {
+    "design:check": "node .agents/skills/academic-frontend/scripts/design-check.mjs",
+    "design:visual": "node .agents/skills/academic-frontend/scripts/design-check.mjs --visual"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

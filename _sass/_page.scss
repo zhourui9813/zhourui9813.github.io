@@ -1,37 +1,51 @@
-/* ==========================================================================
-   SINGLE PAGE/POST
-   ========================================================================== */
-
 #main {
-  @include container;
-  @include clearfix;
-  margin-top: 1em;
-  padding-left: 1em;
-  padding-right: 1em;
-  animation: intro 0.3s both;
-  animation-delay: 0.35s;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4 * $space-unit var(--gutter);
+  margin-top: 4 * $space-unit;
 
-  @include breakpoint($x-large) {
-    max-width: $x-large;
+  @include breakpoint($small) { margin-top: $page-top; }
+}
+
+.page, .sidebar {
+  width: 100%;
+  min-width: 0;
+}
+
+@include breakpoint($large) {
+  @container layout (min-width: #{$profile-inline}) {
+    .sidebar { width: var(--rail); }
+    .page { flex: 1; }
   }
 }
 
-.page {
-  @include breakpoint($large) {
-    @include span(10 of 12 last);
-    @include prefix(0.5 of 12);
-    @include suffix(0 of 12);
+#main a {
+  scroll-margin-top: calc(var(--masthead-height, #{$masthead-height}) + #{2 * $space-unit});
+}
+
+:focus-visible {
+  outline: $focus-ring solid $focus-color;
+  outline-offset: $space-unit;
+  border-radius: $border-radius-small;
+}
+
+::selection { background: #d7eafb; color: $ink; }
+
+.site-footer {
+  padding-top: 10 * $space-unit;
+  color: $profile-muted;
+  font-size: $type-caption;
+  text-align: center;
+
+  p {
+    margin: 0;
+    border-top: 1px solid $rule;
+    padding-block: 5 * $space-unit;
+    text-wrap: balance;
   }
 
-  .page__inner-wrap {
-    @include full();
-
-    .page__content,
-    .page__meta,
-    .page__share {
-      @include full();
-    }
-  }
+  a { color: $inline-link; text-underline-offset: 0.16em; }
 }
 
 .page__title {
@@ -49,31 +63,10 @@
 }
 
 .page__content {
-  #about-me{
-    margin-top: -10em;
-      &:before { 
-        content: ''; 
-        display: block; 
-        position: relative; 
-        width: 0; 
-        height: 10em; 
-        margin-top: -10em;
-    }
-  }
-  h1,
-  > h2,
-  .honors-list > h2 {
+  h1, > h2 {
     margin-top: 1em;
     padding-bottom: 0.5em;
     border-bottom: 1px solid $border-color;
-  }
-
-  // Homepage section headings keep their original size, spacing and hover color.
-  > h2,
-  .honors-list > h2 {
-    font-size: $type-size-3;
-    margin-bottom: 1em;
-    color: $primary-color;
   }
 
   p, li, dl {
@@ -130,39 +123,111 @@
   }
 }
 
-.page__content .about-intro {
-  color: $darker-gray;
+// Homepage chapters share a baseline, a trailing rule and the same anchor offset.
+.page__content > section {
+  container-type: inline-size;
+  scroll-margin-top: var(--masthead-height, #{$masthead-height});
+  color: $copy;
 
-  strong { color: $primary-color; }
+  + section { padding-top: $section-space; }
+
+  > h2 {
+    display: flex;
+    align-items: center;
+    gap: 2 * $space-unit;
+    margin: 0 0 $section-content-space;
+    color: $ink;
+    font-size: $type-section;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    scroll-margin-top: calc(var(--masthead-height, #{$masthead-height}) + #{$section-space});
+
+    i {
+      flex: none;
+      width: $section-icon;
+      text-align: center;
+      color: $primary-light;
+      font-size: $type-title;
+    }
+
+    &::after {
+      content: "";
+      flex: 1;
+      margin-left: $space-unit;
+      border-top: 1px solid $rule;
+    }
+  }
+
+  strong { font-weight: 600; }
+}
+
+@container (width < #{$experience-stack}) {
+  .page__content > section > h2 {
+    &::after { display: none; }
+    i { width: 1.1em; font-size: $type-lead; }
+  }
+}
+
+.page__content .about-intro {
+  // Include the profile on arrival, even when the portrait is above the bio.
+  scroll-margin-top: 100vh;
+  font-size: $type-lead;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  p { margin: 0 0 3 * $space-unit; text-wrap: pretty; }
+  strong { color: $ink; }
 
   a {
-    display: inline-block;
-    max-width: 100%;
-    color: $primary-light;
+    // Keep punctuation attached to names. Let long names wrap with large text.
+    @container (min-width: #{$profile-stack}) { white-space: nowrap; }
+    color: $inline-link;
+    font-weight: 500;
     text-underline-offset: 0.16em;
-
-    &::after { display: none; }
-    &:hover, &:focus-visible { color: $primary-color; }
+    text-decoration-color: rgba($inline-link, 0.35);
+    &:hover, &:focus-visible { color: $ink; text-decoration-color: currentColor; }
   }
 
   .research-focus {
-    margin-top: 4 * $space-unit;
-    padding: 4 * $space-unit;
-    border: 1px solid $border-color;
+    margin: 5 * $space-unit 0 0;
+    padding: 4 * $space-unit 5 * $space-unit;
     border-radius: $border-radius-large;
-    background-color: mix($primary-lighter, $background-color, 5%);
-    line-height: 1.6;
-    text-wrap: pretty;
+    background: $focus-surface;
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    strong { color: $primary-color; }
 
-    @include breakpoint($small) {
-      $art-width: 18 * $space-unit;
-      text-wrap: balance;
-      padding-right: $art-width + 8 * $space-unit;
-      background-image: url("../../images/research-arm.svg");
-      background-repeat: no-repeat;
-      background-position: right (4 * $space-unit) center;
-      background-size: $art-width auto;
+    @container (min-width: #{$profile-stack}) and (width < 40em) {
+      --compact-art: available;
+      &.has-compact-art {
+        background-image: url("../../images/research-g1.svg");
+        background-size: $focus-art-compact auto;
+        text-wrap: wrap;
+
+        // Flow only the last lines around the illustration.
+        &::before {
+          content: "";
+          float: right;
+          width: $focus-art-compact;
+          height: var(--copy-height);
+          shape-outside: inset(calc(100% - #{11 * $space-unit}) 0 0);
+        }
+      }
     }
+
+    @container (min-width: 40em) {
+      // Reserve the full 3:2 silhouette even with small browser text.
+      min-height: ($focus-art * 2 / 3) + 2 * $space-unit;
+      padding-right: $focus-art + 5 * $space-unit;
+      background-image: url("../../images/research-g1.svg");
+      background-size: $focus-art auto;
+    }
+  }
+
+  @container (width < 30em) {
+    p { font-size: $type-body; }
+    .research-focus { padding: 4 * $space-unit; }
   }
 }
 
@@ -174,7 +239,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: $darker-gray;
   line-height: $line-height;
 
   @include breakpoint($small) {
@@ -224,11 +288,12 @@
     box-shadow: 0 0 0 $space-unit rgba($primary-light, 0.1);
   }
 
-  li:not(:last-child) > span { padding-bottom: 3 * $space-unit; }
+  li:not(:last-child) > span { padding-bottom: 2 * $space-unit; }
   li:last-child > span::before { display: none; }
 
   a {
-    color: $primary-light;
+    color: $inline-link;
+    text-decoration-color: rgba($inline-link, 0.35);
     font-weight: 600;
     text-underline-offset: 0.16em;
 
@@ -249,16 +314,7 @@
 }
 
 .page__content .honors-list {
-  container-type: inline-size;
-  scroll-margin-top: var(--masthead-height, #{$masthead-height});
-  padding-top: 6 * $space-unit;
-  color: $darker-gray;
   overflow-wrap: anywhere;
-
-  h2 {
-    margin-top: 0;
-    scroll-margin-top: inherit;
-  }
 
   .honors-year {
     display: grid;

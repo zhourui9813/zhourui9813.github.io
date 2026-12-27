@@ -1,148 +1,69 @@
-/* ==========================================================================
-   SIDEBAR
-   ========================================================================== */
-
-/*
-   Default
-   ========================================================================== */
-
 .sidebar {
-  -webkit-transform: translate3d(0, 0 , 0);
-          transform: translate3d(0, 0 , 0);
-
-  @include clearfix();
-  margin-bottom: 1em;
-
-  @include breakpoint($large) {
-    @include span(2 of 12);
-    opacity: 1;
-    -webkit-transition: opacity 0.2s ease-in-out;
-            transition: opacity 0.2s ease-in-out;
-
-    &:hover {
-      opacity: 1;
-    }
-  }
-
-
-  @include breakpoint($x-large) {
-    padding-right: 0;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    margin-bottom: 0;
-    font-family: $sans-serif-narrow;
-  }
-
-  h3, h4 {
-    font-size: $type-size-5;
-  }
-
-  p, li {
-    font-family: $sans-serif;
-    font-size: $type-size-6;
-    line-height: 1.5;
-  }
-
-  img {
-    width: 100%;
-  }
-}
-
-.sidebar__right {
-  margin-bottom: 1em;
-
-  @include breakpoint($large) {
-    position: relative;
-    float: right;
-    width: $right-sidebar-width-narrow;
-    margin-left: span(0.5 of 12);
-    z-index: 10;
-  }
-
-  @include breakpoint($x-large) {
-    width: $right-sidebar-width;
-  }
-}
-
-/*
-   Author profile and links
-   ========================================================================== */
-// Let short screens scroll past the full portrait, bio and seven contacts.
-@media (max-height: $profile-sticky-height),
-       (pointer: coarse) and (max-height: $profile-sticky-touch-height) {
-  .sidebar.sticky { position: static; }
+  color: $profile-muted;
+  font-size: $type-detail;
+  line-height: 1.55;
 }
 
 .profile_box {
   display: grid;
-  grid-template-columns: 2 * $touch-target minmax(0, 1fr);
-  gap: 2 * $space-unit 4 * $space-unit;
+  grid-template-columns: $profile-photo-min minmax(0, 1fr);
+  gap: $space-unit 4 * $space-unit;
   align-items: center;
-
-  @include breakpoint($small) {
-    grid-template-columns: 3 * $touch-target minmax(0, 1fr);
-    .author__avatar { grid-row: 1 / 3; }
-    .author__content { align-self: end; }
-  }
-
-  @include breakpoint($large) {
-    display: block;
-  }
+  overflow-wrap: anywhere;
 }
 
 .author__avatar img {
   display: block;
   width: 100%;
-  max-width: 175px;
-  min-width: 75px;
   height: auto;
-  object-fit: contain;
-  border-radius: 14px;
-  background-color: $background-color;
-
-  @include breakpoint($large) {
-    padding: 5px;
-    border: 1px solid $border-color;
-    max-width: 100%;
-  }
+  border-radius: $border-radius-large;
+  outline: 1px solid rgba($ink, 0.1);
+  outline-offset: -1px;
 }
 
-.sidebar .author__name {
+.author__name {
   margin: 0 0 2 * $space-unit;
-  color: $primary-color;
-  font-family: $sans-serif;
+  color: $ink;
   font-size: $profile-name-mobile;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   line-height: 1.2;
-
-  @include breakpoint($large) {
-    margin-top: 3 * $space-unit;
-    font-size: $profile-name-desktop;
-  }
 }
 
 .author__bio {
   margin: 0;
-  color: $profile-muted;
-  text-wrap: balance;
+  b {
+    color: $profile-institution;
+    font-weight: 600;
+  }
 }
 
 .profile_box .profile-links {
+  --icon-box: #{$profile-icon-box-mobile};
+  --rule-inset: 0px;
   grid-column: 1 / -1;
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  margin: 0 (-3 * $space-unit);
-  padding: 0;
+  margin: $space-unit 0 0;
+  padding: 1px 0 0;
   list-style: none;
 
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: var(--rule-inset);
+    border-top: 1px solid $rule;
+  }
+
   li {
-    flex: 1 0 14%;
+    flex: 1;
+    min-width: 0;
     max-width: $touch-target;
     margin: 0;
     padding: 0;
     transition: none;
-
     &:hover { transform: none; }
   }
 
@@ -152,50 +73,158 @@
     justify-content: center;
     gap: 2 * $space-unit;
     min-height: $touch-target;
-    color: $primary-color;
-    font-weight: 600;
+    color: $primary-light;
+    font-weight: 500;
     text-decoration: none;
-
     &::after { display: none; }
-    &:hover span { text-decoration: underline; }
-    &:focus-visible { outline: 2px solid $primary-lighter; }
+    &:hover, &:focus-visible { color: $primary-color; }
+    &:hover span { text-decoration: underline; text-underline-offset: 0.16em; }
   }
 
   i {
-    width: 1.25em;
-    font-size: $profile-icon-size;
-    color: inherit !important; // Override accent-enhancements.css on sidebar icons.
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--icon-box);
+    height: var(--icon-box);
+    background: $profile-icon-surface;
+    border-radius: $border-radius;
+    font-size: $profile-icon-mobile;
+    color: inherit !important; // Theme icon colors on older blog pages.
     text-align: center;
     pointer-events: none;
   }
 
-  @include breakpoint($small) {
-    grid-column: 2;
-    align-self: start;
-    justify-content: flex-start;
-    margin-right: 0;
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
+}
 
-  @include breakpoint(max-width ($large - 1px)) {
-    span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+@container layout (min-width: #{$profile-tablet}) {
+  .profile_box {
+    grid-template-columns: $profile-photo-tablet minmax(0, 1fr);
+    gap: 2 * $space-unit 6 * $space-unit;
+
+    > .author__avatar { grid-row: 1 / 3; }
+    .author__content { align-self: end; }
+    .profile-links {
+      // Line up the rule with the visible icons while keeping full tap targets.
+      --rule-inset: calc((#{$touch-target} - var(--icon-box)) / 2);
+      grid-column: 2;
+      align-self: start;
+      justify-self: start;
+      margin-left: calc(-1 * var(--rule-inset));
+      li { min-width: $touch-target; }
     }
   }
+}
 
-  @include breakpoint($large) {
-    display: block;
-    margin: 3 * $space-unit 0 0;
+// At large text settings the bio needs a full line alongside long affiliations.
+@container layout (width < #{$profile-stack}) {
+  .profile_box {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3 * $space-unit;
+    > .author__avatar { max-width: $profile-photo-min; }
+  }
+}
 
-    li { max-width: none; }
-    a { justify-content: flex-start; }
+@container layout (width < #{7 * $touch-target}) {
+  .profile_box .profile-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 6 * $space-unit;
+    li { flex: 0 0 $touch-target; }
+  }
+}
 
-    @media (pointer: fine) {
-      a { min-height: $profile-link-height; }
+@include breakpoint($large) {
+  @container layout (min-width: #{$profile-inline}) {
+    .profile_box { display: block; }
+    .author__name {
+      margin-top: 4 * $space-unit;
+      font-size: $profile-name-desktop;
+    }
+    .profile_box .profile-links {
+      --icon-box: #{$profile-icon-box};
+      --rule-inset: 0px;
+      display: block;
+      justify-self: stretch;
+      margin: 3 * $space-unit 0 0;
+      padding-top: 2 * $space-unit + 1px;
+      li { max-width: none; }
+      a { justify-content: flex-start; }
+      i { font-size: $type-detail; }
+      span {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        white-space: normal;
+      }
+      @media (pointer: fine) {
+        a { min-height: $profile-link-height; }
+      }
+    }
+
+    @media screen {
+      .sidebar.sticky {
+        --profile-top: calc(var(--masthead-height, #{$masthead-height}) + #{$page-top});
+        --profile-room: calc(100vh - var(--profile-top) - #{3 * $space-unit});
+        @supports (height: 100dvh) {
+          --profile-room: calc(100dvh - var(--profile-top) - #{3 * $space-unit});
+        }
+        position: sticky;
+        top: var(--profile-top);
+        max-height: var(--profile-room);
+        // Only extreme text sizes and very short windows need a scroll area.
+        overflow-y: auto;
+      }
+
+      // Leave the text and actions at their natural size. The portrait can
+      // shrink within the remaining space without cropping or stretching.
+      .profile_box {
+        display: grid;
+        grid-template-columns: 100%;
+        grid-template-rows: minmax($profile-photo-min, 1fr) auto auto;
+        max-height: var(--profile-room);
+        align-items: stretch;
+        gap: 0;
+
+        > .author__avatar {
+          grid-row: auto;
+          min-height: 0;
+          // Balance the space a non-overlay scrollbar takes on short screens.
+          margin-inline-start: calc(var(--rail) - 100%);
+          img { width: auto; max-width: 100%; max-height: 100%; margin-inline: auto; }
+        }
+        .author__content { align-self: stretch; }
+        .profile-links {
+          grid-column: auto;
+          a:focus-visible { outline-offset: -$focus-ring; }
+        }
+      }
+
+      @media (max-height: $profile-compact-height), (pointer: coarse) and (max-height: $profile-touch-compact-height) {
+        .author__name { margin-top: 3 * $space-unit; }
+        .profile_box .profile-links {
+          --icon-box: #{$profile-icon-box-compact};
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          reading-flow: grid-rows;
+          margin-top: 2 * $space-unit;
+          i { border-radius: $profile-icon-radius-compact; }
+          .profile-link-wide {
+            order: 1;
+            grid-column: 1 / -1;
+          }
+        }
+      }
     }
   }
 }

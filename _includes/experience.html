@@ -4,7 +4,8 @@
     {% assign experiences = site.data.experience | sort: "start" | reverse %}
     {% for item in experiences %}
     <li{% unless item.end %} aria-current="date"{% endunless %}>
-      <img src="{{ item.logo | prepend: '/images/logo/' | relative_url }}" alt="{{ item.alt | escape }}">
+      <img{% if item.logo_fit %} class="logo-{{ item.logo_fit | escape }}"{% endif %}
+           src="{{ item.logo | prepend: '/images/logo/' | relative_url }}" alt="{{ item.alt | escape }}">
       <div{% if item.compact_date %} class="experience-compact"{% endif %}>
         <h3 title="{{ item.full_name | default: item.institution | escape }}">
           {% if item.url %}<a href="{{ item.url | escape }}">{{ item.institution | escape }}</a>{% else %}{{ item.institution | escape }}{% endif %}

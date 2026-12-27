@@ -1,16 +1,18 @@
 <header class="masthead">
-  <nav class="masthead__inner-wrap" aria-label="Main">
-    <a class="site-name" href="{{ '/' | relative_url }}" target="_self">{{ site.name }}</a>
-    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-links">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M3 6h18M3 12h18M3 18h18"/>
-        <path d="M5 5l14 14M19 5L5 19"/>
-      </svg>
-    </button>
-    <div id="site-links">
-      {% for link in site.data.navigation.main %}
-        <a href="{{ link.url | relative_url }}" target="_self">{{ site.t.en[link.title] | default: link.title }}</a>
-      {% endfor %}
-    </div>
-  </nav>
+  <div class="masthead__bounds">
+    <nav class="masthead__inner-wrap" aria-label="Main">
+      <a class="site-name" href="{{ '/' | relative_url }}" target="_self">{{ site.name }}</a>
+      <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-links">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+          <path d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
+      <div id="site-links">
+        {% for link in site.data.navigation.main %}
+          <a href="{{ link.url | relative_url }}" target="_self">{{ site.t.en[link.title] | default: link.title }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+  </div>
 </header>

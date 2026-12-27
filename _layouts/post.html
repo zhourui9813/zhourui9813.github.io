@@ -10,9 +10,10 @@ layout: default
 
   <!-- Post Header -->
   <header class="post-header">
-    {% if page.cover_image %}
+    {% assign cover = site.static_files | where: "path", page.cover_image | first %}
+    {% if page.cover_image and cover or page.cover_image contains '://' %}
     <div class="post-cover">
-      <img src="{{ page.cover_image | relative_url }}" alt="{{ page.title }}">
+      <img src="{{ page.cover_image | relative_url }}" alt="">
     </div>
     {% endif %}
 

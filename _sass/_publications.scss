@@ -1,48 +1,30 @@
-// Publications and projects share the same media, typography and resource links.
-.page__content .paper-box {
-  container-type: inline-size;
+// Paper title, authors, venue and resources share the height of the demo.
+.paper-box {
   display: grid;
   grid-template-columns: $publication-media minmax(0, 1fr);
-  column-gap: 5 * $space-unit;
+  gap: 0 6 * $space-unit;
   align-items: start;
-  transition-property: opacity, transform, box-shadow, border-color;
-  margin: 0 0 5 * $space-unit;
-  padding: 3 * $space-unit 3 * $space-unit $space-unit;
 
-  @include breakpoint($small) {
-    padding: 4 * $space-unit 4 * $space-unit 2 * $space-unit;
+  + .paper-box {
+    margin-top: 5 * $space-unit;
+    padding-top: 6 * $space-unit;
+    border-top: 1px solid $rule;
   }
 
   .paper-box-image {
-    grid-column: 1;
-    grid-row: 1 / span 4;
-    order: 0;
-    align-self: start;
-    width: auto;
+    grid-area: 1 / 1 / span 4;
     min-width: 0;
-    max-width: none;
-    height: auto;
-    margin-bottom: 2 * $space-unit;
-    border-radius: $border-radius;
 
     img {
+      display: block;
       width: 100%;
-      max-width: none;
       height: auto;
-      object-fit: contain;
-      transition-property: box-shadow;
-    }
-
-    .badge {
-      margin: 0;
-      top: 2 * $space-unit;
-      left: 2 * $space-unit;
+      border-radius: $border-radius;
     }
   }
 
   .paper-box-text {
     display: contents;
-
     > * {
       grid-column: 2;
       min-width: 0;
@@ -51,135 +33,161 @@
     }
   }
 
-  .paper-box-text h3 {
-    margin-bottom: 2 * $space-unit;
-    font-size: $publication-title;
+  .badge {
+    color: $venue-label;
+    font-size: $type-caption;
     line-height: 1.25;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
+    font-weight: 650;
+    margin-bottom: $space-unit;
   }
 
-  // Keep compound title terms together, but let author names wrap at spaces.
-  h3 span {
-    display: inline-block;
-    max-width: 100%;
-  }
+  .paper-box-text h3 {
+    font-size: $publication-title;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: $ink;
+    text-wrap: pretty;
+    margin-bottom: 2 * $space-unit;
 
-  // Avoid the global font transition rewrapping names while resizing.
-  h3 span, .authors span, .authors strong { transition: none; }
+    span { display: inline-block; max-width: 100%; }
+  }
 
   .authors {
     font-size: $publication-text;
-    line-height: 1.45;
+    line-height: 1.5;
     text-align: left;
     text-wrap: pretty;
     margin-bottom: $space-unit;
+    strong { color: $accent-color; }
   }
 
   .venue {
     font-size: $publication-meta;
-    line-height: 1.45;
+    color: $profile-muted;
     text-wrap: pretty;
+
+    .conference {
+      color: $venue-label;
+      font-weight: 650;
+      white-space: nowrap;
+    }
   }
 
-  // Inline links allow the browser to balance rows without splitting the labels.
   .links {
-    display: block;
+    // Balance whole resource labels instead of stranding the last link.
     text-wrap: balance;
     word-spacing: 2 * $space-unit;
+    margin-top: $space-unit;
+  }
 
-    .btn-accent {
-      min-height: $touch-target;
-      min-width: $touch-target;
-      max-width: 100%;
-      gap: $space-unit;
-      padding: $space-unit 0;
-      font-family: $global-font-family;
-      font-size: $publication-text;
-      line-height: 1.35;
-      vertical-align: middle;
-      word-spacing: normal;
-      scroll-margin-top: calc(var(--masthead-height, #{$masthead-height}) + #{$space-unit});
+  .links .btn-accent {
+    display: inline-flex;
+    vertical-align: middle;
+    word-spacing: normal;
+    align-items: center;
+    min-height: $touch-target;
+    min-width: $touch-target;
+    max-width: 100%;
+    gap: $space-unit;
+    font-size: $publication-meta;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
 
-      .arxiv-ai-icon, .hf-icon {
-        margin-right: 0;
-        font-size: 1em;
+    &:hover, &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+    }
+
+    @media (pointer: fine) { min-height: $profile-link-height; }
+    @each $kind, $color, $hover in $resource-colors {
+      &.link-#{$kind} {
+        color: $color;
+        &:hover { color: $hover; }
       }
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .authors strong, .links a.btn-accent[class*="link-"] {
+      color: $primary-dark;
+      text-decoration: underline;
+    }
+  }
+
+  &.project {
+    .paper-box-image { grid-row: 1 / span 6; }
+    p {
+      font-size: $publication-text;
+      line-height: 1.55;
+      text-wrap: pretty;
+      + p { margin-top: 2 * $space-unit; }
     }
   }
 }
 
-// Project summaries have an extra row for the feature description.
-.paper-box.project {
-  .paper-box-image { grid-row: 1 / span 5; }
-
-  // The recording status is embedded at the top of the project GIF.
-  .paper-box-image .badge {
-    top: auto;
-    bottom: 2 * $space-unit;
-  }
-
-  .paper-box-text p {
-    font-size: $publication-meta;
-    line-height: 1.6;
-    text-wrap: pretty;
-
-    + p { margin-top: 2 * $space-unit; }
-  }
-}
-
-// Use the full text column on wide cards without forcing equally long lines.
 @container (min-width: #{$publication-inline-links}) {
-  .page__content .paper-box .paper-box-text {
-    h3 { text-wrap: pretty; }
-    .authors { font-size: $publication-meta; }
+  .paper-box.publication .links { align-self: end; }
+}
+
+// Give long link lists a full row before they crowd the demo.
+@container (width < #{$publication-inline-links}) {
+  .paper-box.publication {
+    .paper-box-image { grid-row: 1 / span 3; }
+    .links { grid-column: 1 / -1; margin-top: 2 * $space-unit; }
   }
 }
 
-// Give links the whole row when the text column cannot fit all five resources.
-@container (width < #{$publication-inline-links}) {
-  .paper-box.publication .paper-box-image { grid-row: 1 / span 3; }
-  .paper-box.publication .links { grid-column: 1 / -1; }
-}
-
-// Keep the introduction beside the GIF and use the full width for the details.
 @container (width < #{$medium}) {
   .paper-box.project {
-    .paper-box-image { grid-row: 1 / span 3; }
+    .paper-box-image { grid-row: 1 / span 4; }
     .paper-box-text p + p, .links { grid-column: 1 / -1; }
   }
 }
 
-@container (width < #{$publication-compact-links}) {
-  .page__content .paper-box .links .btn-accent { font-size: $publication-meta; }
-}
-
 @container (width < #{$publication-stack}) {
-  .page__content .paper-box {
-    .paper-box-image {
-      grid-area: auto / 1 / auto / -1;
+  .paper-box {
+    grid-template-columns: minmax(0, 1fr);
+    .paper-box-image, &.project .paper-box-image {
+      grid-area: auto;
       margin-bottom: 3 * $space-unit;
     }
-
-    .paper-box-text > * { grid-column: 1 / -1; }
-    .paper-box-text h3 {
-      font-size: $publication-title-small;
-      line-height: 1.3;
-    }
-    .links {
-      word-spacing: $space-unit;
-      .btn-accent { letter-spacing: -0.01em; }
-    }
+    .paper-box-text > * { grid-column: 1; }
+    .paper-box-text h3 { font-size: $publication-title-small; }
+    .authors, &.project p { font-size: $type-body; }
   }
 }
 
-// At large text settings on small phones, leave room for long words and names.
-@container (width < #{$publication-narrow}) {
-  .page__content .paper-box {
-    .paper-box-text h3 { font-size: $publication-text; }
-    .authors {
-      font-size: $publication-meta;
-      letter-spacing: -0.02em;
+// The entire preview toggles playback, with a visible cue on touch screens.
+.paper-box-image {
+  position: relative;
+
+  .demo-toggle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: $border-radius;
+    background: transparent;
+    cursor: pointer;
+    scroll-margin-top: calc(var(--masthead-height, #{$masthead-height}) + #{2 * $space-unit});
+
+    i {
+      position: absolute;
+      right: 2 * $space-unit;
+      bottom: 2 * $space-unit;
+      display: grid;
+      place-items: center;
+      width: $preview-control;
+      height: $preview-control;
+      border-radius: 50%;
+      font-size: $type-caption;
+      color: white;
+      background-color: rgba($primary-darker, 0.76);
     }
   }
 }

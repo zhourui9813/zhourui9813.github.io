@@ -32,6 +32,7 @@
   compact_date: true
   url: https://www.baai.ac.cn/
   logo: BAAI_LOGO_black.png
+  logo_fit: dense
   alt: BAAI logo
   description: Research Intern
 
@@ -39,6 +40,7 @@
   institution: The Hong Kong University of Science and Technology
   compact_date: true
   logo: HKUST_LOGO.png
+  logo_fit: narrow
   alt: HKUST logo
   description: >-
     Ph.D. Student advised by [Prof. Sirui Han](https://siruihan2024.github.io/) and [Prof. Yike Guo](https://hkustprovost.hkust.edu.hk/)

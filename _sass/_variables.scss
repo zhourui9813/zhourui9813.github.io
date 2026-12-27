@@ -14,7 +14,7 @@
    
    /* system typefaces */
    $serif                      : Georgia, Times, serif;
-   $sans-serif                 : "Trebuchet MS", Helvetica, sans-serif;
+   $sans-serif                 : "Figtree", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
    // $sans-serif                 : Georgia, serif, sans-serif;
    
    // $sans-serif                 : -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
@@ -158,52 +158,5 @@
      container: $large,
      global-box-sizing: border-box,
    );
-   
-   
-   /*
-      Enhanced Design Tokens
-      ========================================================================== */
-   
-   $border-radius              : 8px;
-   $border-radius-large        : 12px;
-   $border-radius-small        : 4px;
-   $box-shadow                 : 0 4px 15px rgba(1, 47, 99, 0.08);
-   $box-shadow-hover           : 0 8px 25px rgba(1, 47, 99, 0.12);
-   $box-shadow-accent          : 0 4px 15px rgba(254, 102, 123, 0.15);
-   $navicon-width              : 28px;
-   $navicon-height             : 4px;
-   $space-unit                 : 4px;
-   $touch-target               : 48px;
-   $masthead-height            : 64px;
-   $nav-inline                 : 36em;
-   $profile-muted              : #50647b;
-   $profile-name-mobile        : 24px;
-   $profile-name-desktop       : 26px;
-   $profile-icon-size          : 16px;
-   $profile-link-height        : 32px;
-   $profile-sticky-height      : 704px;
-   $profile-sticky-touch-height: $profile-sticky-height + 7 * ($touch-target - $profile-link-height);
-   $experience-logo            : 9 * $space-unit;
-   $experience-column          : 19em;
-   $experience-column-gap      : 5 * $space-unit;
-   $experience-stack           : 17em;
-   $experience-wide            : 27em;
-   $experience-inline          : 21em;
-   $experience-title-measure   : 17em;
-   $experience-heading         : (14em / 15);
-   $experience-detail          : (13em / 15);
-   $experience-date            : (12em / 15);
-   $experience-link            : mix($primary-dark, $accent-darker, 10%);
-   $honors-year-inline         : 32em;
-   $honors-month-inline        : 16em;
-   $publication-media          : 30%;
-   $publication-title          : $type-size-4;
-   $publication-title-small    : (17rem / 15);
-   $publication-text           : 1rem;
-   $publication-meta           : (14rem / 15);
-   $publication-narrow         : 9em;
-   $publication-stack          : 35em;
-   $publication-compact-links  : 42em;
-   $publication-inline-links   : 62em;
-   $global-transition          : all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-   
+
+   @import "tokens";

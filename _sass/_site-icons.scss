@@ -1,0 +1,32 @@
+// Subsets of the original Font Awesome 6.0.0 glyphs. License in assets/fonts.
+// The theme's full fonts cover less common icons on other pages.
+@font-face {
+  font-family: "Site Solid";
+  src: url("../fonts/site-solid.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Site Brands";
+  src: url("../fonts/site-brands.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.fas, .fa { font-family: "Site Solid", "Font Awesome 5 Free"; }
+.fab { font-family: "Site Brands", "Font Awesome 5 Brands"; }
+
+// Keep the arXiv symbol in sync with the newer Academicons previously on the CDN.
+@font-face {
+  font-family: "Site Academic";
+  src: url("../fonts/site-academic.woff2") format("woff2");
+  font-display: swap;
+}
+
+.ai.arxiv-ai-icon::before {
+  font: normal normal 1em/1 "Site Academic";
+  content: "\e974";
+}
+
+.fa-diagram-project::before { content: fa-content($fa-var-project-diagram); }

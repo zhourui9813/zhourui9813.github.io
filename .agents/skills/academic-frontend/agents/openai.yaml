@@ -1,0 +1,4 @@
+interface:
+  display_name: "学术主页前端设计"
+  short_description: "依据项目设计规范和 Token 构建页面，渲染多端截图并修正视觉问题"
+  default_prompt: "使用 $academic-frontend 修改当前页面，完成多尺寸截图检查并修正布局问题。"

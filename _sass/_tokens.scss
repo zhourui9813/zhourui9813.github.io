@@ -1,0 +1,89 @@
+// Shared dimensions use a 4px rhythm. Text sizes follow the reader's font scale.
+$space-unit: 4px;
+$border-radius-small: 4px;
+$border-radius: 8px;
+$border-radius-large: 12px;
+$box-shadow: 0 4px 15px rgba(1, 47, 99, 0.08);
+$box-shadow-hover: 0 8px 25px rgba(1, 47, 99, 0.12);
+$box-shadow-accent: 0 4px 15px rgba(254, 102, 123, 0.15);
+$global-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+$navicon-width: 28px;
+$navicon-height: 4px;
+$base-font-size: 93.75%; // 15px with the default browser settings
+$type-caption: (13rem / 15);
+$type-detail: (14rem / 15);
+$type-body: 1rem;
+$type-lead: (16rem / 15);
+$type-title: (18rem / 15);
+$type-section: (21rem / 15);
+$ink: #162f4c;
+$copy: #313c49;
+$profile-muted: #53677e;
+$inline-link: #225f9f;
+$rule: #dee7ef;
+$focus-color: #1961a4;
+$section-space: 8 * $space-unit;
+$section-content-space: 4 * $space-unit;
+$section-icon: 5 * $space-unit;
+$focus-ring: 2px;
+$touch-target: 12 * $space-unit;
+
+// The masthead and the page share the same two column starts.
+$site-width: 1248px;
+$page-gutter: 4 * $space-unit;
+$page-top: 7 * $space-unit;
+$masthead-height: 15 * $space-unit;
+$brand-size: (25rem / 15);
+$focus-surface: #f1f6fc;
+$section-heading-gap: 3 * $space-unit;
+$venue-label: #bc3d58;
+$nav-inline: 40em;
+$profile-inline: 50em;
+$profile-stack: 16em;
+$profile-rail-min: (176rem / 15);
+$profile-rail-max: (196rem / 15);
+$profile-name-mobile: (24rem / 15);
+$profile-name-desktop: (26rem / 15);
+$profile-institution: #213f63;
+$profile-icon-surface: #edf4fc;
+$profile-icon-mobile: clamp(#{4 * $space-unit}, #{$type-lead}, #{6 * $space-unit});
+$profile-icon-box-mobile: clamp(#{8 * $space-unit}, #{2 * $type-lead}, #{10 * $space-unit});
+$profile-icon-box: (24rem / 15);
+$profile-icon-box-compact: (20rem / 15);
+$profile-icon-radius-compact: ($border-radius-small + $border-radius) / 2;
+$profile-link-height: 8 * $space-unit;
+$profile-compact-height: 45em;
+$profile-touch-compact-height: 52em;
+$profile-photo-min: 2 * $touch-target;
+$profile-photo-tablet: 3 * $touch-target;
+$profile-tablet: $small - 12 * $space-unit;
+$focus-art: 38 * $space-unit;
+$focus-art-compact: $focus-art / 2;
+
+$experience-logo: 10 * $space-unit;
+$experience-logo-narrow: 1.15;
+$experience-logo-dense: 0.9;
+$experience-column: 19em;
+$experience-column-gap: 6 * $space-unit;
+$experience-stack: 17em;
+$experience-heading: $type-body;
+$experience-detail: $type-detail;
+$experience-date: $type-caption;
+$experience-link: $inline-link;
+$honors-year-inline: 32em;
+$honors-month-inline: 16em;
+$preview-control: 7 * $space-unit;
+$publication-media: 30%;
+$publication-title: $type-title;
+$publication-title-small: (17rem / 15);
+$publication-text: $type-detail;
+$publication-meta: $type-detail;
+$publication-stack: 37em;
+$publication-inline-links: 59em;
+$resource-colors: (
+  arxiv $accent-color $accent-dark,
+  project #63a4ff #3a86ff,
+  code #2f3640 #111111,
+  hf #d6a200 #b88a00,
+  data #1a73e8 #1558b0
+);

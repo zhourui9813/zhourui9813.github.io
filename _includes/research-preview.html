@@ -1,0 +1,12 @@
+{% assign demo_path = '/images/paper_teaser/' | relative_url %}
+<div class="paper-box-image">
+  <picture>
+    <source type="image/webp" media="(scripting: enabled), (prefers-reduced-motion: reduce)"
+            srcset="{{ demo_path }}posters/{{ include.file }}.webp">
+    <img loading="lazy" decoding="async" src="{{ demo_path }}{{ include.file }}.gif"
+         alt="{{ include.alt | escape }}" width="{{ include.width | default: 480 }}" height="{{ include.height | default: 270 }}">
+  </picture>
+  <button hidden type="button" class="demo-toggle" data-name="{{ include.name | escape }}">
+    <i class="fas fa-play" aria-hidden="true"></i>
+  </button>
+</div>

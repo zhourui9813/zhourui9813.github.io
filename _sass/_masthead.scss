@@ -1,15 +1,33 @@
-/* ==========================================================================
-   MASTHEAD
-   ========================================================================== */
+// Shared rails keep the site name over the portrait and About Me over the bio.
+:root {
+  --rail: clamp(#{$profile-rail-min}, 16vw, #{$profile-rail-max});
+  --gutter: clamp(#{8 * $space-unit}, 4vw, #{14 * $space-unit});
+  --inset: #{$page-gutter};
+
+  @include breakpoint($small) { --inset: #{6 * $space-unit}; }
+}
+
+.masthead__inner-wrap, #main {
+  container: layout / inline-size;
+  width: 100%;
+  max-width: $site-width;
+  margin-inline: auto;
+  padding-inline: var(--inset);
+}
 
 .masthead {
-  container-name: masthead;
-  container-type: inline-size;
   position: sticky;
   top: 0;
   z-index: 20;
   background: $background-color;
-  border-bottom: 1px solid $border-color;
+  border-bottom: 1px solid $rule;
+
+  // Compare the same available width as #main when text is enlarged.
+  &__bounds {
+    container: masthead / inline-size;
+    max-width: $site-width;
+    margin-inline: auto;
+  }
 
   &__inner-wrap {
     display: flex;
@@ -17,32 +35,26 @@
     justify-content: space-between;
     flex-wrap: wrap;
     min-height: $masthead-height;
-    max-width: $large;
-    margin: 0 auto;
-    padding: 0 1rem;
-    font-family: $sans-serif;
-
-    @include breakpoint($x-large) {
-      max-width: $x-large;
-    }
   }
 
   a, .menu-toggle {
     display: flex;
     align-items: center;
     min-height: $touch-target;
-    color: $masthead-link-color;
+    color: $ink;
     text-decoration: none;
   }
 
-  a:focus-visible, .menu-toggle:focus-visible {
-    outline: 2px solid $primary-lighter;
-    border-radius: $border-radius-small;
-  }
-
   .site-name {
-    font-size: $type-size-4;
+    min-width: $profile-photo-min;
+    justify-content: center;
+    font-family: "Kalam", $sans-serif;
     font-weight: 700;
+    font-size: $brand-size;
+    line-height: 1;
+    padding-top: 0.24em;
+
+    &:hover { color: $inline-link; }
   }
 
   .menu-toggle {
@@ -55,12 +67,14 @@
     border: 0;
     cursor: pointer;
     outline-offset: -$space-unit;
-
     &[aria-expanded="false"] path:last-child,
-    &[aria-expanded="true"] path:first-child {
-      display: none;
-    }
+    &[aria-expanded="true"] path:first-child { display: none; }
   }
+}
+
+// Before the desktop grid takes over, match the portrait's column width.
+@container layout (min-width: #{$profile-tablet}) {
+  .masthead .site-name { min-width: $profile-photo-tablet; }
 }
 
 #site-links {
@@ -71,38 +85,46 @@
 
   a {
     color: $profile-muted;
-
-    &:hover, &[aria-current] {
-      color: $primary-color;
+    font-weight: 500;
+    &:hover { color: $inline-link; }
+    &[aria-current] {
+      color: $ink;
       text-decoration: underline;
-      text-decoration-thickness: 2px;
+      text-decoration-color: $accent-color;
+      text-decoration-thickness: $focus-ring;
       text-underline-offset: 0.5em;
     }
   }
 }
 
-// Leave room for the last link when readers enlarge the text.
+// A static link list remains navigable when scripts are disabled.
+.no-js .masthead { position: static; }
+
 @container masthead (width < #{$medium}) or (width < #{$nav-inline}) {
-  .masthead .has-menu {
+  .no-js #site-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 5 * $space-unit;
+  }
+
+  .js .masthead__inner-wrap {
     .menu-toggle { display: flex; }
     [aria-expanded="false"] + #site-links { display: none; }
-
     #site-links {
       position: absolute;
-      left: 0;
-      top: 100%;
-      max-height: calc(100vh - #{$masthead-height});
-      max-height: calc(100dvh - #{$masthead-height});
+      inset: 100% 0 auto;
+      max-height: calc(100vh - var(--masthead-height, #{$masthead-height}));
+      max-height: calc(100dvh - var(--masthead-height, #{$masthead-height}));
       overflow-y: auto;
-      padding-inline: 1rem;
+      padding-inline: var(--inset);
       background: $background-color;
-      border-bottom: 1px solid $border-color;
+      border-bottom: 1px solid $rule;
       box-shadow: $box-shadow;
 
       &::before {
         content: "";
         position: fixed;
-        inset: $masthead-height 0 0;
+        inset: var(--masthead-height, #{$masthead-height}) 0 0;
         z-index: -1;
         background: rgba($primary-darker, 0.18);
       }
@@ -113,17 +135,21 @@
 @container masthead (min-width: #{$medium}) and (min-width: #{$nav-inline}) {
   #site-links {
     flex-direction: row;
-    gap: 8 * $space-unit;
+    gap: 7 * $space-unit;
     width: auto;
     padding-bottom: 0;
   }
 }
 
-.page__content .anchor {
-  scroll-margin-top: $masthead-height;
-}
+// Match #main's viewport breakpoint even when a scrollbar takes up layout width.
+@include breakpoint($large) {
+  @container masthead (min-width: calc(#{$profile-inline} + #{12 * $space-unit})) {
+    .masthead__inner-wrap {
+      display: grid;
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      gap: var(--gutter);
+    }
 
-// Include the portrait and contact row above the intro on narrow screens.
-.page__content #about-me {
-  scroll-margin-top: $masthead-height + 3 * $touch-target;
+    #site-links { gap: 8 * $space-unit; }
+  }
 }

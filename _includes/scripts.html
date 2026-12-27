@@ -1,5 +1,10 @@
-<script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
+{% if page.url == '/' %}
+  <script src="{{ '/assets/js/research-focus.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/demos.js' | relative_url }}"></script>
+{% else %}
+  <script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
+{% endif %}
 <script src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
 
-{% include analytics.html %}
-{% include fetch_google_scholar_stats.html %}
+{% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
+{% if site.repository and content contains 'total_cit' %}{% include fetch_google_scholar_stats.html %}{% endif %}
