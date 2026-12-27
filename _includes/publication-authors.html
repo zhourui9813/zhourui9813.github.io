@@ -1,0 +1,7 @@
+{% assign paper_authors = include.names | split: ", " %}
+<div class="authors">
+  {% for author in paper_authors %}
+    {% assign author_name = author | remove: "*" | remove: "†" %}
+    <span>{% if author_name == site.author.name %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %},{% endunless %}</span>
+  {% endfor %}
+</div>

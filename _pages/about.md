@@ -59,14 +59,14 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
 <span class='anchor' id='publications'></span>
 ## <i class="fas fa-file-alt"></i> Publications
 
-<div class='paper-box floating-card'>
+<div class='paper-box floating-card publication'>
   <div class='paper-box-image'>
     <div class="badge pulse-accent">CoRL 2026</div>
-    <img src='images/paper_teaser/dexroam_teaser.gif' alt="DexRoam teaser" width="100%">
+    <img src='images/paper_teaser/dexroam_teaser.gif' alt="DexRoam teaser" width="480" height="270">
   </div>
   <div class='paper-box-text'>
-    <h3>DexRoam: Learning Mobile Bimanual Dexterous Manipulation from Egocentric Whole-Body Human Demonstrations</h3>
-    <div class="authors"><strong>Rui Zhou*</strong>, Yibo Yuan*, Junkai Zhao*;, Fangyuan Zhao, Xiaoguang Zhao, Shanghang Zhang&#8224;, Sirui Han&#8224;</div>
+    <h3>DexRoam: Learning Mobile Bimanual Dexterous Manipulation from Egocentric <span>Whole-Body</span> Human Demonstrations</h3>
+    {% include publication-authors.html names="Rui Zhou*, Yibo Yuan*, Junkai Zhao*, Fangyuan Zhao, Xiaoguang Zhao, Shanghang Zhang†, Sirui Han†" %}
     <div class="venue">Conference on Robot Learning (CoRL), 2026</div>
     <div class="links">
       <a href="https://arxiv.org/abs/2609.35761" class="btn-accent link-arxiv"><i class="ai ai-arxiv arxiv-ai-icon"></i> ArXiv</a>
@@ -78,14 +78,14 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
   </div>
 </div>
 
-<div class='paper-box floating-card'>
+<div class='paper-box floating-card publication'>
   <div class='paper-box-image'>
     <div class="badge pulse-accent">ICRA 2026</div>
-    <img src='images/paper_teaser/MotionTrans.gif' alt="MotionTrans teaser" width="100%">
+    <img src='images/paper_teaser/MotionTrans.gif' alt="MotionTrans teaser" width="480" height="270">
   </div>
   <div class='paper-box-text'>
-    <h3>MotionTrans: Human VR Data Enable Motion-Level Learning for Robotic Manipulation Policies</h3>
-    <div class="authors">Chengbo Yuan, <strong>Rui Zhou*</strong>, Mengzhen Liu*, Yingdong Hu, Shengjie Wang, Li Yi, Chuan Wen, Shanghang Zhang, Yang Gao&#8224;</div>
+    <h3>MotionTrans: Human VR Data Enable <span>Motion-Level</span> Learning for Robotic Manipulation Policies</h3>
+    {% include publication-authors.html names="Chengbo Yuan, Rui Zhou*, Mengzhen Liu*, Yingdong Hu, Shengjie Wang, Li Yi, Chuan Wen, Shanghang Zhang, Yang Gao†" %}
     <div class="venue">IEEE International Conference on Robotics & Automation (ICRA), 2026</div>
     <div class="links">
       <a href="https://arxiv.org/abs/2509.17759" class="btn-accent link-arxiv"><i class="ai ai-arxiv arxiv-ai-icon"></i> ArXiv</a>
@@ -96,14 +96,14 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
   </div>
 </div>
 
-<div class='paper-box floating-card'>
+<div class='paper-box floating-card publication'>
   <div class='paper-box-image'>
     <div class="badge pulse-accent">IROS 2026</div>
-    <img src='images/paper_teaser/STAG-VIO-Video.gif' alt="STAG-VINS teaser" width="100%">
+    <img src='images/paper_teaser/STAG-VIO-Video.gif' alt="STAG-VIO teaser" width="480" height="270">
   </div>
   <div class='paper-box-text'>
-    <h3>STAG-VIO: Stabilized Prompt-to-Geometry Interface for Robust Dynamic Visual--Inertial Odometry</h3>
-    <div class="authors"><strong>Rui Zhou</strong>, Jingbin Liu&#8224;, Junbin Xie, Jianyu Zhang, Yingze Hu, Jiele Zhao</div>
+    <h3><span>STAG-VIO:</span> Stabilized <span>Prompt-to-Geometry</span> Interface for Robust Dynamic <span>Visual--Inertial</span> Odometry</h3>
+    {% include publication-authors.html names="Rui Zhou, Jingbin Liu†, Junbin Xie, Jianyu Zhang, Yingze Hu, Jiele Zhao" %}
     <div class="venue">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026</div>
     <div class="links">
       <a href="https://arxiv.org/abs/2411.19289" class="btn-accent link-arxiv"><i class="ai ai-arxiv arxiv-ai-icon"></i> ArXiv</a>
@@ -113,14 +113,14 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
   </div>
 </div>
 
-<div class='paper-box floating-card'>
+<div class='paper-box floating-card publication'>
   <div class='paper-box-image'>
     <div class="badge pulse-accent">ACM MM 2026</div>
-    <img src='images/paper_teaser/TwinRL.gif' alt="TwinRL teaser" width="100%">
+    <img src='images/paper_teaser/TwinRL.gif' alt="TwinRL teaser" width="480" height="270">
   </div>
   <div class='paper-box-text'>
-    <h3>TwinRL: Digital Twin-Driven Reinforcement Learning for Real-World Robotic Manipulation</h3>
-    <div class="authors">Qinwen Xu*, Jiaming Liu*, <strong>Rui Zhou*</strong>, Shaojun Shi*, Nuowei Han*, Zhuoyang Liu, Chenyang Gu, Yang Yue, Gao Huang, Wenzhao Zheng, Sirui Han, Peng Jia, Shanghang Zhang&#8224;</div>
+    <h3>TwinRL: Digital <span>Twin-Driven</span> Reinforcement Learning for <span>Real-World</span> Robotic Manipulation</h3>
+    {% include publication-authors.html names="Qinwen Xu*, Jiaming Liu*, Rui Zhou*, Shaojun Shi*, Nuowei Han*, Zhuoyang Liu, Chenyang Gu, Yang Yue, Gao Huang, Wenzhao Zheng, Sirui Han, Peng Jia, Shanghang Zhang†" %}
     <div class="venue">ACM Multimedia 2026</div>
     <div class="links">
       <a href="https://arxiv.org/abs/2602.09023" class="btn-accent link-arxiv"><i class="ai ai-arxiv arxiv-ai-icon"></i> ArXiv</a>
@@ -133,14 +133,14 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
   </div>
 </div>
 
-<div class='paper-box floating-card'>
+<div class='paper-box floating-card publication'>
   <div class='paper-box-image'>
     <div class="badge pulse-accent">ArXiv</div>
-    <img src='images/paper_teaser/Video2Act.gif' alt="Video2Act teaser" width="100%">
+    <img src='images/paper_teaser/Video2Act.gif' alt="Video2Act teaser" width="480" height="270">
   </div>
   <div class='paper-box-text'>
-    <h3>Video2Act: A Dual-System Video Diffusion Policy with Robotic Spatio-Motional Modeling</h3>
-    <div class="authors">Yueru Jia*, Jiaming Liu*, Shengbang Liu*, <strong>Rui Zhou</strong>, Wanhe Yu, Yuyang Yan, Xiaowei Chi, Yandong Guo, Boxin Shi, Shanghang Zhang&#8224;</div>
+    <h3>Video2Act: A <span>Dual-System</span> Video Diffusion Policy with Robotic <span>Spatio-Motional</span> Modeling</h3>
+    {% include publication-authors.html names="Yueru Jia*, Jiaming Liu*, Shengbang Liu*, Rui Zhou, Wanhe Yu, Yuyang Yan, Xiaowei Chi, Yandong Guo, Boxin Shi, Shanghang Zhang†" %}
     <div class="venue">In Submission</div>
     <div class="links">
       <a href="https://arxiv.org/abs/2512.03044" class="btn-accent link-arxiv"><i class="ai ai-arxiv arxiv-ai-icon"></i> ArXiv</a>
@@ -160,15 +160,16 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
 <span class='anchor' id='projects'></span>
 ## <i class="fas fa-diagram-project"></i> Projects
 
-<div class='paper-box floating-card'>
+<div class='paper-box floating-card project'>
   <div class='paper-box-image'>
     <div class="badge pulse-accent">Open Source</div>
-    <img src='images/paper_teaser/Dextelegym.gif' alt="Quest3 Teleop preview" width="100%">
+    <img src='images/paper_teaser/Dextelegym.gif' alt="Quest3 Teleop preview" width="640" height="540">
   </div>
   <div class='paper-box-text'>
     <h3>DexTeleGym: immersive VR bimanual teleoperation in NVIDIA Isaac Gym</h3>
-    <div class="authors"><strong>Rui Zhou</strong></div>
-    <p>DexTeleGym is an immersive VR bimanual teleoperation pipeline for NVIDIA Isaac Gym, enabling real-time control of dual Franka Panda arms equipped with Dexterous Hands using Meta Quest 3. It features low-latency WebRTC video streaming, robust hand tracking and gesture-based control, multi-modal visual feedback (RGB/depth/segmentation), and episode recording for collecting high-quality teleoperation demonstrations and datasets for learning-based manipulation.</p>
+    {% include publication-authors.html names="Rui Zhou" %}
+    <p>DexTeleGym is an immersive VR bimanual teleoperation pipeline for NVIDIA Isaac Gym, enabling real-time control of dual Franka Panda arms equipped with Dexterous Hands using Meta Quest 3.</p>
+    <p>It features low-latency WebRTC video streaming, robust hand tracking and gesture-based control, multi-modal visual feedback (RGB/<wbr>depth/<wbr>segmentation), and episode recording for collecting high-quality teleoperation demonstrations and datasets for learning-based manipulation.</p>
     <div class="links">
       <a href="https://github.com/zhourui9813/DexTeleGym" class="btn-accent link-code"><i class="fab fa-github"></i> Code</a>
     </div>

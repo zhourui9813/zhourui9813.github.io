@@ -78,6 +78,9 @@
     font-size: 1em;
   }
 
+  // Long award names can exceed the whole line with enlarged text.
+  > ul { overflow-wrap: anywhere; }
+
   /* paragraph indents */
   p {
     margin: 0 0 $indent-var;

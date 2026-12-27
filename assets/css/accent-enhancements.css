@@ -374,7 +374,6 @@ body {
 
 /* 现代化的 paper-box 样式 - 优雅的学术论文展示 */
 .paper-box {
-  display: flex !important;
   flex-direction: row;
   background: #ffffff !important;
   border-radius: 16px;

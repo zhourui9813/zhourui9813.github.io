@@ -193,5 +193,14 @@
    $experience-detail          : (13em / 15);
    $experience-date            : (12em / 15);
    $experience-link            : mix($primary-dark, $accent-darker, 10%);
+   $publication-media          : 30%;
+   $publication-title          : $type-size-4;
+   $publication-title-small    : (17rem / 15);
+   $publication-text           : 1rem;
+   $publication-meta           : (14rem / 15);
+   $publication-narrow         : 9em;
+   $publication-stack          : 35em;
+   $publication-compact-links  : 42em;
+   $publication-inline-links   : 62em;
    $global-transition          : all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
    
