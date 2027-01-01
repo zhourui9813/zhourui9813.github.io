@@ -43,6 +43,21 @@
   if (!sections.length) return;
 
   let current;
+  const list = nav.querySelector('#site-links');
+  function alignIndicator() {
+    if (!current || toggle.offsetWidth) return;
+    const box = current.getBoundingClientRect();
+    list.style.setProperty('--marker-left', (box.left - list.getBoundingClientRect().left) + 'px');
+    list.style.setProperty('--marker-width', box.width + 'px');
+    list.classList.add('has-marker');
+  }
+
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(alignIndicator);
+    links.forEach(link => observer.observe(link));
+  }
+  window.addEventListener('resize', alignIndicator);
+
   function updateSection() {
     // Include the masthead rule and allow for fractional scroll rounding.
     const top = header.getBoundingClientRect().bottom + 1;
@@ -60,6 +75,7 @@
     if (current) current.removeAttribute('aria-current');
     current = active.link;
     current.setAttribute('aria-current', 'location');
+    alignIndicator();
   }
 
   window.addEventListener('scroll', updateSection, { passive: true });

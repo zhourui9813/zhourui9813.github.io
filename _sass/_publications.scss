@@ -191,3 +191,139 @@
     }
   }
 }
+
+.demo-expand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: $touch-target;
+  height: $touch-target;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  &[hidden] { display: none; }
+  svg {
+    width: $preview-control;
+    height: $preview-control;
+    background: rgba($primary-darker, .76);
+    padding: 1.5 * $space-unit;
+    border-radius: 50%;
+  }
+  &:is(:hover, :focus-visible) svg { background: $primary-light; }
+
+  @media (hover: hover) and (pointer: fine) {
+    opacity: 0;
+    .paper-box-image:hover &, .paper-box-image:focus-within & { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity $motion-quick;
+    }
+  }
+}
+
+html:has(.paper-dialog[open]) { overflow: hidden; }
+
+.paper-dialog {
+  width: $player-width;
+  max-width: calc(100% - #{2 * $page-gutter});
+  max-height: calc(100% - #{2 * $page-gutter});
+  margin: auto;
+  padding: 0;
+  background: $background-color;
+  color: $ink;
+  border: none;
+  border-radius: $border-radius-large;
+  box-shadow: $box-shadow-hover;
+  overscroll-behavior: contain;
+  transform-origin: top left;
+  overflow-wrap: anywhere;
+  &:not([open]), [hidden] { display: none; }
+  &::backdrop {
+    background: rgba($primary-darker, .62);
+    @media (prefers-reduced-motion: no-preference) { animation: dim $motion-slide $ease-out; }
+  }
+  .player-panel {
+    --inset: #{$player-inset};
+    padding-bottom: 3 * $space-unit;
+    @media (max-width: $small) { --inset: #{3 * $space-unit}; }
+  }
+  .player-bar, .player-links {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--inset);
+    gap: 0 3 * $space-unit;
+  }
+  .player-bar {
+    min-height: $touch-target;
+    font-size: $type-title;
+    .conference { font-size: $type-detail; font-weight: 650; color: $venue-label; }
+  }
+  button { font: inherit; border: none; color: inherit; }
+  .player-close {
+    display: grid;
+    place-items: center;
+    background: none;
+    width: $touch-target;
+    height: $touch-target;
+    flex: none;
+    margin-left: auto;
+    margin-right: calc(-1 * var(--inset) + #{$space-unit});
+    outline-offset: -$space-unit;
+    svg { width: 6 * $space-unit; }
+    &:hover { color: $inline-link; }
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 64vh;
+    display: block;
+    background: $primary-darker;
+  }
+  h2 {
+    font-size: $publication-title;
+    line-height: 1.35;
+    margin: 4 * $space-unit var(--inset) 2 * $space-unit;
+    letter-spacing: -.015em;
+    color: $ink;
+    text-wrap: pretty;
+  }
+  .player-links {
+    flex-wrap: wrap;
+    font-size: $type-detail;
+    font-weight: 600;
+    a, button {
+      display: inline-flex;
+      gap: $space-unit;
+      align-items: center;
+      min-height: $touch-target;
+      @media (pointer: fine) { min-height: $profile-link-height; }
+    }
+    a {
+      color: $inline-link;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+  .copy-citation {
+    justify-content: center;
+    padding: 0 3 * $space-unit;
+    min-width: 8em;
+    color: $primary-color;
+    background: $profile-icon-surface;
+    border-radius: $border-radius;
+    &:hover { background: mix($inline-link, white, 15%); }
+  }
+  .video-error, textarea { margin: 2 * $space-unit var(--inset); }
+  textarea {
+    width: calc(100% - 2 * var(--inset));
+    height: 8em;
+    opacity: 1;
+    cursor: text;
+    font: #{$type-caption}/1.5 $monospace;
+    color: $copy;
+  }
+}
+
+@keyframes dim { from { background: transparent; } }

@@ -55,3 +55,10 @@ published: false
 | IBM Carbon [Spacing](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview)、[2x Grid](https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview)、[Guidelines](https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/guidelines) | 8px 基元，2/4/8/12/16/24/32/40/48/64/80/96/160px。320/672/1056/1312/1584px 对应 4/8/16/16/16 栏。 | 文字沿内沿，容器分宽窄密，父级控制堆叠。本站无需 16 栏数据矩阵。 |
 | Atlassian [Spacing](https://atlassian.design/foundations/spacing/)、[Grid](https://atlassian.design/foundations/grid/)、[Typography](https://atlassian.design/foundations/typography/) | 8px 基准。0–8 紧邻、12–24 组件、32–80 区段。320/480/768/1024/1440/1768px 对应 2/6/6/12/12/12 栏。 | 顶层参考线约束内容，组内紧、组间松，长文限宽。协作产品的多档网格会与本站分级重复。 |
 | Ant Design [布局](https://ant.design/docs/spec/layout/)、[栅格](https://ant.design/components/grid-cn/)、[亲密性](https://ant.design/docs/spec/proximity-cn/)、[对齐](https://ant.design/docs/spec/alignment-cn/) | 24 栏，槽宽推荐 16+8n，间距 8/16/24。xs 下限不设，sm 至 xxxl 下界 576/768/992/1200/1600/1920px。 | 标题共起点，数值右齐，间距体现分组，居中布局先缩外留白。24 栏与后台组件密度对学术主页过重。 |
+
+## 首页交互
+
+- 导航的珊瑚色指示线在横排时随当前章节滑动，折叠菜单保留静态下划线。联系方式的提示和 News 项目卡片支持悬停、键盘聚焦与 Escape 关闭，触屏点击直接访问链接。News 使用同一篇论文的站内封面，优先填充时间线右侧空白。
+- G1 保留 SVG 静态后备，指针靠近时改变视线，点击、轻触或键盘激活时微笑。窄屏沿用原有插图显示条件。
+- Publications 的右上角放大入口在精细指针悬停或键盘聚焦时出现，触控设备常显。点击后才加载 player 目录的无声 MP4，弹窗包含播放器、标题、资源和 arXiv BibTeX，关闭后停止播放并返回原位置。复制受限时支持手动选择引用。
+- 图标和浮层过渡 160ms，导航和机器人 220ms。减少动态效果时停用位移、自动眨眼和缩放。弹窗与预览卡沿用 12px 圆角。

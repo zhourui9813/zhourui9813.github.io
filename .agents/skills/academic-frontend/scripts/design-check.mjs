@@ -241,6 +241,78 @@ async function previews(browser, hasTouch) {
   await page.close();
 }
 
+async function interactions(browser, width) {
+  const touch = width === 390;
+  const page = await browser.newPage({
+    viewport: { width, height: touch ? 844 : 960 }, hasTouch: touch,
+    reducedMotion: width === 768 ? 'reduce' : 'no-preference'
+  });
+  page.setDefaultTimeout(6000);
+  page.on('pageerror', error => report.failures.push(error.message));
+  const videos = [];
+  page.on('request', request => {
+    if (request.url().endsWith('.mp4')) videos.push(request.url());
+  });
+  // Capture the copy payload without overwriting the user's clipboard.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async text => { window.copied = text; } }
+  }));
+  await page.goto(base);
+  await settle(page);
+  const robot = page.locator('.g1');
+  if (touch) await robot.tap();
+  else await robot.click();
+  await page.waitForSelector('.g1.happy');
+  await settle(page);
+  await shot(page, 'robot-' + width);
+  if (!touch) {
+    for (const [name, selector] of [['news', '.news-list a'], ['contact', '.profile-links a']]) {
+      const link = page.locator(selector).first();
+      if (width === 768) {
+        await page.keyboard.press('Tab');
+        await link.focus();
+      } else await link.hover();
+      const preview = page.locator('#link-preview');
+      await preview.waitFor();
+      if (name === 'news') await preview.locator('img').evaluate(img => img.decode());
+      await settle(page);
+      await shot(page, name + '-' + width);
+      await page.keyboard.press('Escape');
+      await preview.waitFor({ state: 'hidden' });
+    }
+  }
+  if (videos.length) report.failures.push('Video requested before opening player');
+  await page.mouse.move(0, 0);
+  await page.locator('#publications').evaluate(el => el.scrollIntoView());
+  await settle(page);
+  const buttons = page.locator('.publication .demo-expand');
+  if (await buttons.count() !== await page.locator('.publication').count()) {
+    report.failures.push('missing paper video control');
+  }
+  const dialog = page.locator('.paper-dialog');
+  for (let index = 0; index < (width === 1440 ? await buttons.count() : 1); index++) {
+    const button = buttons.nth(index);
+    if (touch) await button.tap();
+    else await button.press('Enter');
+    await page.waitForFunction(() => document.querySelector('.paper-dialog video').currentTime > 0.4);
+    if (!await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.querySelector('textarea').hidden)) {
+      report.failures.push('player overflow or unexpected citation field ' + width);
+    }
+    if (!index) await shot(page, 'player-' + width);
+    await dialog.locator('.copy-citation').click();
+    const id = await page.locator('.publication .link-arxiv').nth(index).evaluate(a => a.pathname.split('/').pop());
+    if (!await page.evaluate(id => window.copied?.includes(id), id)) report.failures.push('wrong citation ' + id);
+    if (!index) await shot(page, 'copied-' + width);
+    if (touch) await dialog.locator('.player-close').tap();
+    else await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    if (!await page.evaluate(() => !document.querySelector('video').hasAttribute('src'))) {
+      report.failures.push('closed player still has a video');
+    }
+  }
+  await page.close();
+}
+
 async function chapters(page, width) {
   await page.setViewportSize({ width, height: width < 600 ? 844 : 960 });
   await page.goto(base);
@@ -315,6 +387,7 @@ try {
   for (const width of [390,768,1440]) await chapters(page, width);
   await previews(browser, false);
   await previews(browser, true);
+  for (const width of [390, 768, 1440]) await interactions(browser, width);
   const plain = await browser.newPage({
     javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 390, height: 844 }
   });

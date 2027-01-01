@@ -1,0 +1,20 @@
+<dialog class="paper-dialog" aria-labelledby="video-title">
+  <div class="player-panel">
+    <div class="player-bar">
+      <strong class="project-name"></strong>
+      <span class="conference"></span>
+      <button class="player-close" type="button" aria-label="Close video" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="m6 6 12 12M6 18 18 6"/>
+        </svg>
+      </button>
+    </div>
+    <video muted playsinline controls loop aria-labelledby="video-title"></video>
+    <a class="video-error" hidden>Open video file</a>
+    <h2 id="video-title"></h2>
+    <div class="player-links">
+      <button type="button" class="copy-citation" aria-live="polite">Copy BibTeX</button>
+    </div>
+    <textarea hidden readonly aria-label="BibTeX citation"></textarea>
+  </div>
+</dialog>

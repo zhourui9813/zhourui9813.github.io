@@ -22,16 +22,16 @@
 
   <ul class="profile-links">
     {% if author.email %}
-      <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i><span>Email</span></a></li>
+      <li><a data-tip="{{ author.email }}" href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i><span>Email</span></a></li>
     {% endif %}
     {% if author.cv %}
-      <li><a href="{{ author.cv | relative_url }}"><i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i><span>CV</span></a></li>
+      <li><a data-tip="View CV (PDF)" href="{{ author.cv | relative_url }}"><i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i><span>CV</span></a></li>
     {% endif %}
     {% if author.googlescholar %}
-      <li class="profile-link-wide"><a href="{{ author.googlescholar }}"><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i><span>Google Scholar</span></a></li>
+      <li class="profile-link-wide"><a data-tip="Publications on Google Scholar" href="{{ author.googlescholar }}"><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i><span>Google Scholar</span></a></li>
     {% endif %}
     {% if author.github %}
-      <li><a href="https://github.com/{{ author.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i><span>GitHub</span></a></li>
+      <li><a data-tip="GitHub · {{ author.github }}" href="https://github.com/{{ author.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i><span>GitHub</span></a></li>
     {% endif %}
     {% if author.uri %}
       <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i><span>Website</span></a></li>
@@ -43,7 +43,7 @@
       <li><a href="{{ author.researchgate }}"><i class="fab fa-fw fa-researchgate" aria-hidden="true"></i><span>ResearchGate</span></a></li>
     {% endif %}
     {% if author.twitter %}
-      <li><a href="https://twitter.com/{{ author.twitter }}"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i><span>Twitter</span></a></li>
+      <li><a data-tip="Twitter · {{ author.twitter }}" href="https://twitter.com/{{ author.twitter }}"><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i><span>Twitter</span></a></li>
     {% endif %}
     {% if author.facebook %}
       <li><a href="https://www.facebook.com/{{ author.facebook }}"><i class="fab fa-fw fa-facebook-square" aria-hidden="true"></i><span>Facebook</span></a></li>
@@ -52,7 +52,7 @@
       <li><a href="https://plus.google.com/+{{ author.google_plus }}"><i class="fab fa-fw fa-google-plus" aria-hidden="true"></i><span>Google+</span></a></li>
     {% endif %}
     {% if author.linkedin %}
-      <li><a href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+      <li><a data-tip="View LinkedIn profile" href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
     {% endif %}
     {% if author.dblp %}
       <li><a href="{{ author.dblp }}"><i class="ai ai-dblp ai-fw" aria-hidden="true"></i><span>DBLP</span></a></li>
@@ -93,7 +93,7 @@
         {% assign youtube_handle = youtube_url | remove_first: '@' %}
         {% assign youtube_url = 'https://www.youtube.com/@' | append: youtube_handle %}
       {% endunless %}
-      <li><a href="{{ youtube_url }}"><i class="fab fa-fw fa-youtube" aria-hidden="true"></i><span>YouTube</span></a></li>
+      <li><a data-tip="YouTube · {{ author.youtube }}" href="{{ youtube_url }}"><i class="fab fa-fw fa-youtube" aria-hidden="true"></i><span>YouTube</span></a></li>
     {% endif %}
     {% if author.soundcloud %}
       <li><a href="https://soundcloud.com/{{ author.soundcloud }}"><i class="fab fa-fw fa-soundcloud" aria-hidden="true"></i><span>Soundcloud</span></a></li>

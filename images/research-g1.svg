@@ -19,7 +19,7 @@
     <ellipse cx="35" cy="7.7" rx="8.5" ry="9" fill="#d4e5fa" stroke-width="2.1"/>
     <path d="M31 7Q32 4 35 4" stroke="white" stroke-width="3.4" fill="none"/>
   </g>
-  <g transform="translate(84 42) rotate(-15)">
+  <g class="helmet"><g transform="translate(84 42) rotate(-15)">
     <path d="M-38 -7C-37 -24 -23 -37 0 -37C23 -37 38 -24 40 -5Q41 3 35 4L26 6 12 24 -16 29Z" fill="#3a5072"/>
     <path d="M-36 -13C-28 -33 -6 -39 14 -34C3 -33 -6 -30 -10 -21Z" fill="#6c8db4" stroke="none"/>
     <path d="M-25 -25Q-18 -30 -11 -31" stroke="#dcecff" stroke-width="2.6" fill="none"/>
@@ -28,8 +28,9 @@
     <path d="M-36 -9C-36 -18 -24 -21 -9 -21C7 -21 21 -18 20 -8C19 10 9 31 -6 31C-21 31 -34 14 -36 -9Z" stroke="#429aff" stroke-width="3.3" fill="none"/>
     <path d="M-35 -3C-31 17 -20 31 -6 31C5 31 13 20 17 7" fill="none" stroke="#a2ecff" stroke-width="1.6"/>
     <path d="M-31 -8Q-10 -12 15 -8" stroke="#2265df" stroke-width="6" fill="none"/>
-    <path d="M-30 -8Q-10 -11 14 -8" stroke="#86eaff" stroke-width="3" fill="none"/>
-    <path d="M-23 8Q-20 -1 -15 7M-3 7Q2 -2 7 7" fill="none" stroke="#89edff" stroke-width="4.4"/>
+    <path class="visor" d="M-30 -8Q-10 -11 14 -8" stroke="#86eaff" stroke-width="3" fill="none"/>
+    <g class="gaze"><path class="eyes" d="M-23 8Q-20 -1 -15 7M-3 7Q2 -2 7 7" fill="none" stroke="#89edff" stroke-width="4.4"/></g>
     <path d="M-24 14H-21 M4 14H7" stroke="#fc8a98" stroke-width="3.3"/>
-  </g>
+    <path class="smile" d="M-14 16Q-9 23 -4 16" stroke="#89edff" fill="none" opacity="0"/>
+  </g></g>
 </svg>

@@ -661,3 +661,92 @@
   font-size: $type-size-6;
   text-transform: uppercase;
 }
+
+.about-intro {
+  position: relative;
+  .g1 {
+    display: none;
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: $focus-art;
+    border: 0;
+    border-radius: $border-radius;
+    padding: 0;
+    background: transparent;
+    svg { display: block; width: 100%; }
+    .helmet { transform-origin: 48% 60%; }
+    .eyes { transform-box: fill-box; transform-origin: center; }
+
+    &:is(:hover, :focus-visible, .happy) .visor {
+      stroke: white;
+      filter: drop-shadow(0 0 #{$space-unit} #42ceff);
+    }
+    &.happy .smile { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .helmet, .smile, .visor { transition: transform $motion-slide $ease-out, opacity $motion-quick, stroke $motion-quick; }
+      &:is(:hover, :focus-visible) .helmet { transform: rotate(9deg); }
+      &.happy .helmet { transform: rotate(15deg) translateY(-2%); }
+      .eyes { animation: blink 6s ease-in-out 2; }
+    }
+  }
+
+  .research-focus.has-compact-art + .g1 { display: block; width: $focus-art-compact; }
+  @container (min-width: 40em) {
+    .research-focus + .g1 { display: block; }
+  }
+}
+
+.page__content .about-intro .research-focus:has(+ .g1) { background-image: none; }
+
+@keyframes blink {
+  0%, 38%, 42%, 100% { transform: scaleY(1); }
+  40% { transform: scaleY(0.08); }
+}
+
+#link-preview {
+  --gap: #{3 * $space-unit};
+  position: fixed;
+  z-index: 19;
+  max-width: calc(100% - 2 * var(--gap));
+  overflow-wrap: anywhere;
+  font-size: $type-detail;
+  line-height: 1.45;
+  box-shadow: $box-shadow-hover;
+
+  &.contact-tip {
+    padding: 2 * $space-unit 3 * $space-unit;
+    color: white;
+    background: $ink;
+    border-radius: $border-radius;
+  }
+
+  &.news-preview {
+    width: clamp(#{$preview-width}, var(--room), #{$preview-width + 60 * $space-unit});
+    &:not([hidden]) { display: grid; }
+    grid-template-columns: repeat(auto-fit, minmax(#{36 * $space-unit}, 1fr));
+    gap: 2 * $space-unit 4 * $space-unit;
+    align-items: center;
+    padding: 3 * $space-unit;
+    background: $background-color;
+    border: 1px solid $rule;
+    border-radius: $border-radius-large;
+    color: $copy;
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: $border-radius;
+    }
+    strong { color: $ink; font-size: $type-lead; margin-right: 2 * $space-unit; }
+    span { color: $venue-label; display: inline-block; font-weight: 600; }
+    p { margin: $space-unit 0 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: reveal-preview $motion-quick $ease-out;
+  }
+}
+
+@keyframes reveal-preview {
+  from { opacity: 0; transform: translateY($space-unit); }
+}

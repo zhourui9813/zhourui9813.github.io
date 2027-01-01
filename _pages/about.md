@@ -16,7 +16,7 @@ Previously, I was a research intern at the <a href="https://github.com/PKU-HMI-L
 Feel free to reach out if you'd like to discuss research or explore potential collaboration!
 
 My research focuses on **embodied intelligence and robot learning**, with an emphasis on dexterous and mobile manipulation. I am particularly interested in leveraging human demonstrations to enable scalable and generalizable robot skill learning.
-{: .research-focus}
+{: .research-focus data-art="{{ '/images/research-g1.svg' | relative_url }}"}
 </section>
 
 <section id="news" aria-labelledby="-news">
@@ -25,19 +25,19 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
 <ol class="news-list" role="list">
   <li>
     <time datetime="2026-09">2026.09</time>
-    <span><a href="https://dexroam.github.io/">DexRoam</a> is accepted by <strong>CoRL 2026!</strong></span>
+    <span><a href="https://dexroam.github.io/" data-summary="A mobile robot learns two-handed tasks from first-person videos.">DexRoam</a> is accepted by <strong>CoRL 2026!</strong></span>
   </li>
   <li>
     <time datetime="2026-07">2026.07</time>
-    <span><a href="https://twinrl.github.io/">TwinRL</a> is accepted by <strong>ACM MM 2026!</strong></span>
+    <span><a href="https://twinrl.github.io/" data-summary="Robots refine manipulation skills with a digital twin.">TwinRL</a> is accepted by <strong>ACM MM 2026!</strong></span>
   </li>
   <li>
     <time datetime="2026-06">2026.06</time>
-    <span><a href="https://stag-vio.github.io/">STAG-VIO</a> is accepted by <strong>IROS 2026!</strong></span>
+    <span><a href="https://stag-vio.github.io/" data-summary="Geometry cues help track the camera in dynamic scenes.">STAG-VIO</a> is accepted by <strong>IROS 2026!</strong></span>
   </li>
   <li>
     <time datetime="2026-02">2026.02</time>
-    <span><a href="https://motiontrans.github.io/">MotionTrans</a> is accepted by <strong>ICRA 2026!</strong></span>
+    <span><a href="https://motiontrans.github.io/" data-summary="Robots learn manipulation skills from human motions in VR.">MotionTrans</a> is accepted by <strong>ICRA 2026!</strong></span>
   </li>
 </ol>
 </section>
@@ -48,7 +48,7 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
   <h2 id="-publications"><i class="fas fa-file-alt" aria-hidden="true"></i> Publications</h2>
 
 <div class='paper-box publication'>
-  {% include research-preview.html file="dexroam_teaser" name="DexRoam" alt="DexRoam teaser" %}
+  {% include research-preview.html file="dexroam_teaser" name="DexRoam" paper="2609.35761" alt="DexRoam teaser" %}
   <div class='paper-box-text'>
     <h3>DexRoam: Learning Mobile Bimanual Dexterous Manipulation from Egocentric <span>Whole-Body</span> Human Demonstrations</h3>
     {% include publication-authors.html names="Rui Zhou*, Yibo Yuan*, Junkai Zhao*, Fangyuan Zhao, Xiaoguang Zhao, Shanghang Zhang†, Sirui Han†" %}
@@ -64,7 +64,7 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
 </div>
 
 <div class='paper-box publication'>
-  {% include research-preview.html file="MotionTrans" name="MotionTrans" alt="MotionTrans teaser" %}
+  {% include research-preview.html file="MotionTrans" name="MotionTrans" paper="2509.17759" alt="MotionTrans teaser" %}
   <div class='paper-box-text'>
     <h3>MotionTrans: Human VR Data Enable <span>Motion-Level</span> Learning for Robotic Manipulation Policies</h3>
     {% include publication-authors.html names="Chengbo Yuan, Rui Zhou*, Mengzhen Liu*, Yingdong Hu, Shengjie Wang, Li Yi, Chuan Wen, Shanghang Zhang, Yang Gao†" %}
@@ -79,7 +79,7 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
 </div>
 
 <div class='paper-box publication'>
-  {% include research-preview.html file="STAG-VIO-Video" name="STAG-VIO" alt="STAG-VIO teaser" %}
+  {% include research-preview.html file="STAG-VIO-Video" name="STAG-VIO" paper="2411.19289" alt="STAG-VIO teaser" %}
   <div class='paper-box-text'>
     <h3><span>STAG-VIO:</span> Stabilized <span>Prompt-to-Geometry</span> Interface for Robust Dynamic <span>Visual--Inertial</span> Odometry</h3>
     {% include publication-authors.html names="Rui Zhou, Jingbin Liu†, Junbin Xie, Jianyu Zhang, Yingze Hu, Jiele Zhao" %}
@@ -93,7 +93,7 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
 </div>
 
 <div class='paper-box publication'>
-  {% include research-preview.html file="TwinRL" name="TwinRL" alt="TwinRL teaser" %}
+  {% include research-preview.html file="TwinRL" name="TwinRL" paper="2602.09023" alt="TwinRL teaser" %}
   <div class='paper-box-text'>
     <h3>TwinRL: Digital <span>Twin-Driven</span> Reinforcement Learning for <span>Real-World</span> Robotic Manipulation</h3>
     {% include publication-authors.html names="Qinwen Xu*, Jiaming Liu*, Rui Zhou*, Shaojun Shi*, Nuowei Han*, Zhuoyang Liu, Chenyang Gu, Shuo Gu, Yang Yue, Gao Huang, Wenzhao Zheng, Sirui Han, Peng Jia, Shanghang Zhang†" %}
@@ -110,7 +110,7 @@ My research focuses on **embodied intelligence and robot learning**, with an emp
 </div>
 
 <div class='paper-box publication'>
-  {% include research-preview.html file="Video2Act" name="Video2Act" alt="Video2Act teaser" %}
+  {% include research-preview.html file="Video2Act" name="Video2Act" paper="2512.03044" alt="Video2Act teaser" %}
   <div class='paper-box-text'>
     <h3>Video2Act: A <span>Dual-System</span> Video Diffusion Policy with Robotic <span>Spatio-Motional</span> Modeling</h3>
     {% include publication-authors.html names="Yueru Jia*, Jiaming Liu*, Shengbang Liu*, Rui Zhou, Wanhe Yu, Yuyang Yan, Xiaowei Chi, Yandong Guo, Boxin Shi, Shanghang Zhang†" %}

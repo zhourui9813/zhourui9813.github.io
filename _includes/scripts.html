@@ -1,4 +1,6 @@
 {% if page.url == '/' %}
+  {% include paper-dialog.html %}
+  <script src="{{ '/assets/js/link-previews.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/research-focus.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/demos.js' | relative_url }}"></script>
 {% else %}

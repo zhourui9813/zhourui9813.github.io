@@ -87,3 +87,11 @@ $resource-colors: (
   hf #d6a200 #b88a00,
   data #1a73e8 #1558b0
 );
+
+// Homepage interactions
+$ease-out: cubic-bezier(.2, .7, .2, 1);
+$motion-quick: 160ms;
+$motion-slide: 220ms;
+$preview-width: 76 * $space-unit;
+$player-width: $site-width * 0.75;
+$player-inset: 5 * $space-unit;

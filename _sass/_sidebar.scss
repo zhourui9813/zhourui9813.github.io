@@ -228,3 +228,21 @@
     }
   }
 }
+
+.profile_box .profile-links {
+  a:is(:hover, :focus-visible, :active) i {
+    background: linear-gradient(135deg, $profile-icon-surface, mix($inline-link, white, 18%));
+    box-shadow: inset 0 0 0 1px rgba($inline-link, .12);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    i { transition: transform $motion-quick $ease-out, box-shadow $motion-quick; }
+    a:is(:hover, :focus-visible) i { transform: scale(1.08); transform-origin: center; }
+    a:active i { transform: scale(.96); }
+  }
+  @include breakpoint($large) {
+    @container layout (min-width: #{$profile-inline}) {
+      a:is(:hover, :focus-visible) i { transform-origin: left center; }
+    }
+  }
+}
